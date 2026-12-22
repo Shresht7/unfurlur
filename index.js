@@ -1,4 +1,4 @@
-/** @typedef {import('./index.d.ts').FetchResult} FetchResult */
+/** @import { FetchResult, UnfurlResult } from './index.d.ts' */
 
 /**
  * Fetch the html contents of the page at the given url
@@ -17,4 +17,13 @@ export async function fetchHTML(url) {
     return { html, url }
 }
 
-console.log(await fetchHTML('https://github.com'))
+/**
+ * Unfurl the given URL to get its metadata
+ * @param {string | URL} url The URL to unfurl
+ * @returns {UnfurlResult}
+ */
+export async function unfurl(url) {
+    const { html } = await fetchHTML(url)
+    const title = html.match(/<title>(.*?)<\/title>/)?.[1]
+    return { url, title }
+}

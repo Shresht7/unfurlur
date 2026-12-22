@@ -1,0 +1,12 @@
+{
+  "name": "unfurlur",
+  "version": "0.1.0",
+  "description": "Unfurl URL",
+  "license": "MIT",
+  "author": "Shresht7",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest"
+  }
+}

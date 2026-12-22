@@ -3,10 +3,11 @@
 /**
  * Unfurl the given URL to get its metadata
  * @param {string | URL} url The URL to unfurl
+ * @param {FetchOptions} [options] Fetch options
  * @returns {UnfurlResult}
  */
-export async function unfurl(url) {
-    const { html } = await fetchHTML(url)
+export async function unfurl(url, options) {
+    const { html } = await fetchHTML(url, options)
     return parse(html, url)
 }
 

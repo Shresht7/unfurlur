@@ -37,5 +37,5 @@ export async function fetchHTML(url, options) {
     }
 
     const html = await response.text()
-    return { html, url }
+    return { html, url: response.url || url }
 }

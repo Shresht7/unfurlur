@@ -1,5 +1,20 @@
 import { describe, expect, it, vi } from 'vitest'
-import { fetchHTML } from './index.js'
+import { fetchHTML, parse } from './index.js'
+
+describe('parse', () => {
+    const html = '<html><title>Test</title></html>'
+    const url = new URL('http://example.com')
+
+    it('returns the base url', () => {
+        const result = parse(html, url)
+        expect(result.url).toBe(url)
+    })
+
+    it('returns the title', () => {
+        const result = parse(html, url)
+        expect(result.title).toBe('Test')
+    })
+})
 
 describe('fetchHTML', () => {
     it('returns html and url on 200 OK status', async () => {

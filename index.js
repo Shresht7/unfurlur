@@ -18,12 +18,22 @@ export async function fetchHTML(url) {
 }
 
 /**
+ * Parse html content for metadata
+ * @param {string} html The html content
+ * @param {URL} url The page URL
+ * @returns {UnfurlResult}
+ */
+export function parse(html, url) {
+    const title = html.match(/<title>(.*?)<\/title>/)?.[1]
+    return { url, title }
+}
+
+/**
  * Unfurl the given URL to get its metadata
  * @param {string | URL} url The URL to unfurl
  * @returns {UnfurlResult}
  */
 export async function unfurl(url) {
     const { html } = await fetchHTML(url)
-    const title = html.match(/<title>(.*?)<\/title>/)?.[1]
-    return { url, title }
+    return parse(html, url)
 }

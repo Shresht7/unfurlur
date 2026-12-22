@@ -1,5 +1,19 @@
 import { describe, expect, it, vi } from 'vitest'
 import { fetchHTML, parse } from './index.js'
+import { unfurl } from './index.js'
+
+describe('unfurl', async () => {
+    it('unfurls a url and returns metadata', async () => {
+        const mockFetch = vi.fn().mockResolvedValue(
+            new Response('<html><title>Test</title></html>', { status: 200 })
+        )
+
+        const result = await unfurl('http://example.com', { fetch: mockFetch })
+
+        expect(result.url.toString()).toBe('http://example.com')
+        expect(result.title).toBe('Test')
+    })
+})
 
 describe('parse', () => {
     const html = '<html><title>Test</title></html>'

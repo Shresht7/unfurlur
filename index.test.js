@@ -6,9 +6,8 @@ describe('fetchHTML', () => {
         const mockFetch = vi.fn().mockResolvedValue(
             new Response('<html><title>Test</title></html>', { status: 200 })
         )
-        global.fetch = mockFetch // ? Maybe better to pass fetch into the function as an optional parameter?
 
-        const result = await fetchHTML('http://example.com')
+        const result = await fetchHTML('http://example.com', { fetch: mockFetch })
 
         expect(mockFetch).toHaveBeenCalledWith(new URL("http://example.com"))
         expect(result).toEqual({
@@ -21,10 +20,9 @@ describe('fetchHTML', () => {
         const mockFetch = vi.fn().mockResolvedValue(
             new Response("Not Found", { status: 404, statusText: "Not Found" })
         )
-        global.fetch = mockFetch
 
         await expect(
-            fetchHTML('http://example.com')
+            fetchHTML('http://example.com', { fetch: mockFetch })
         ).rejects.toThrow("HTTP 404 Not Found")
     })
 })

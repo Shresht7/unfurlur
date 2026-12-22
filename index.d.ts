@@ -12,3 +12,8 @@ export interface FetchResult {
     /** URL of the page */
     url: URL
 }
+
+/** Options for fetchHTML */
+export interface FetchOptions {
+    fetch?: typeof globalThis.fetch
+}

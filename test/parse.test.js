@@ -221,4 +221,34 @@ describe('parse', () => {
         })
 
     })
+
+    // ===========
+    // THEME COLOR
+    // ===========
+
+    describe('theme color', () => {
+
+        it('extracts theme color', () => {
+            const html = '<html><meta name="theme-color" content="#fff"></html>'
+            const url = new URL('http://example.com')
+            const result = parse(html, url)
+            expect(result.themeColor).toBe('#fff')
+        })
+
+        it('ignores missing theme color', () => {
+            const html = '<html></html>'
+            const url = new URL('http://example.com')
+            const result = parse(html, url)
+            expect(result.themeColor).toBe(undefined)
+        })
+
+        it('handles case-insensitive meta theme-color', () => {
+            const html = '<html><meta name="THEME-COLOR" content="#000"></html>'
+            const url = new URL('http://example.com')
+            const result = parse(html, url)
+            expect(result.themeColor).toBe('#000')
+        })
+
+    })
+
 })

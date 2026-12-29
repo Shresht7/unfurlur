@@ -69,4 +69,45 @@ describe('parse', () => {
         const result = parse(html, url)
         expect(result.description).toBe('Hello')
     })
+
+    // =====
+    // ICONS
+    // =====
+
+    describe('icon', () => {
+        it('extracts and resolves relative icon links', () => {
+            const html = '<html><link rel="icon" href="/favicon.ico"></html>'
+            const url = new URL('http://example.com')
+            const result = parse(html, url)
+            expect(result.icon).toBe('http://example.com/favicon.ico')
+        })
+
+        it('handles shortcut icon rel attribute', () => {
+            const html = '<html><link rel="shortcut icon" href="/favicon.ico"></html>'
+            const url = new URL('http://example.com')
+            const result = parse(html, url)
+            expect(result.icon).toBe('http://example.com/favicon.ico')
+        })
+
+        it('omits icon when missing', () => {
+            const html = '<html></html>'
+            const url = new URL('http://example.com')
+            const result = parse(html, url)
+            expect(result.icon).toBe(undefined)
+        })
+
+        it('extracts apple touch icon', () => {
+            const html = '<html><link rel="apple-touch-icon" href="/icon.png"></html>'
+            const url = new URL('http://example.com')
+            const result = parse(html, url)
+            expect(result.appleTouchIcon).toBe('http://example.com/icon.png')
+        })
+
+        it('omits apple touch icon when missing', () => {
+            const html = '<html></html>'
+            const url = new URL('http://example.com')
+            const result = parse(html, url)
+            expect(result.appleTouchIcon).toBe(undefined)
+        })
+    })
 })

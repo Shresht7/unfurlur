@@ -25,6 +25,9 @@ export function parse(html, url) {
     /** @type {string | undefined} */
     let appleTouchIcon
 
+    /** @type {string | undefined} */
+    let canonicalUrl
+
     const parser = new Parser({
         onopentag(name, attributes) {
             if (name === 'title' && !titleCaptured) {
@@ -42,6 +45,10 @@ export function parse(html, url) {
                     icon = resolveURL(attributes.href, url)
                 } else if (!appleTouchIcon && (rels.includes('apple-touch-icon') || rels.includes('apple-touch-icon-precomposed'))) {
                     appleTouchIcon = resolveURL(attributes.href, url)
+                }
+
+                if (!canonicalUrl && rels.includes('canonical')) {
+                    canonicalUrl = resolveURL(attributes.href, url)
                 }
             }
         },
@@ -70,6 +77,7 @@ export function parse(html, url) {
         description,
         favicon,
         icon,
-        appleTouchIcon
+        appleTouchIcon,
+        canonicalUrl
     }
 }

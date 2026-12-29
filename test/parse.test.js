@@ -304,4 +304,69 @@ describe('open graph protocol', () => {
         expect(result.og?.description).toBe('OG Desc')
     })
 
+    it('extracts og:image', () => {
+        const html = '<meta property="og:image" content="image.jpg">'
+        const url = new URL('http://example.com')
+        const result = parse(html, url)
+        expect(result.og?.images?.[0].url).toBe('http://example.com/image.jpg')
+    })
+
+    it('extracts og:image with width, height and alt', () => {
+        const html = `
+            <meta property="og:image" content="image.jpg">
+            <meta property="og:image:width" content="100">
+            <meta property="og:image:height" content="200">
+            <meta property="og:image:alt" content="Alt Text">
+        `
+        const url = new URL('http://example.com')
+        const result = parse(html, url)
+        expect(result.og?.images?.[0]).toStrictEqual({
+            url: 'http://example.com/image.jpg',
+            width: 100,
+            height: 200,
+            alt: 'Alt Text'
+        })
+    })
+
+    it('handles multiple og:image', () => {
+        const html = `
+            <meta property="og:image" content="image1.jpg">
+            <meta property="og:image" content="image2.jpg">
+            <meta property="og:image" content="image3.jpg">
+        `
+        const url = new URL('http://example.com')
+        const result = parse(html, url)
+        expect(result.og?.images?.[0].url).toBe('http://example.com/image1.jpg')
+        expect(result.og?.images?.[1].url).toBe('http://example.com/image2.jpg')
+        expect(result.og?.images?.[2].url).toBe('http://example.com/image3.jpg')
+    })
+
+    it('associates metadata with each image when multiple og:image tags exist', () => {
+        const html = `
+            <meta property="og:image" content="https://example.com/1.png" />
+            <meta property="og:image:width" content="800" />
+            <meta property="og:image" content="https://example.com/2.png" />
+            <meta property="og:image:alt" content="Second" />
+        `
+
+        const result = parse(html, "https://example.com")
+        expect(result.og?.images?.[0].url).toBe('https://example.com/1.png')
+        expect(result.og?.images?.[1].url).toBe('https://example.com/2.png')
+        expect(result.og?.images?.[0].width).toBe(800)
+        expect(result.og?.images?.[1].alt).toBe('Second')
+        expect(result.og?.images?.[1].width).toBe(undefined)
+    })
+
+    it("ignores invalid og:image dimensions", () => {
+        const html = `
+          <meta property="og:image" content="https://example.com/1.png" />
+          <meta property="og:image:width" content="auto" />
+          <meta property="og:image:height" content="-10" />
+        `
+        const result = parse(html, "https://example.com")
+        expect(result.og?.images?.[0].url).toBe('https://example.com/1.png')
+        expect(result.og?.images?.[0].width).toBe(undefined)
+        expect(result.og?.images?.[0].height).toBe(undefined)
+    })
+
 })

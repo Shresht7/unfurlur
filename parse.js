@@ -1,14 +1,18 @@
-/** @import { UnfurlResult } from './index.d.ts' */
+// @ts-check
+
+/** @typedef {import('./index.js').UnfurlResult} UnfurlResult */
 
 import { Parser } from 'htmlparser2'
 
 /**
  * Parse html content for metadata
  * @param {string} html The html content
- * @param {URL} url The page URL
+ * @param {string | URL} url The page URL
  * @returns {UnfurlResult}
  */
 export function parse(html, url) {
+    url = new URL(url)
+
     let inTitle = false
     let titleBuffer = ""
     let titleCaptured = false

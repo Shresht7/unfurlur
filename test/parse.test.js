@@ -423,4 +423,26 @@ describe('open graph protocol', () => {
         expect(result.og?.determiner).toBe('')
     })
 
+    it('extracts og:locale', () => {
+        const html = `<meta property="og:locale" content="en_US">`
+        const result = parse(html, "http://example.com")
+        expect(result.og?.locale).toBe('en_US')
+    })
+
+    it('og:locale defaults to en_US', () => {
+        const html = `<html></html>`
+        const result = parse(html, "http://example.com")
+        expect(result.og?.locale).toBe('en_US')
+    })
+
+    it('extracts og:locale:alternate', () => {
+        const html = `
+            <meta property="og:locale:alternate" content="en_GB">
+            <meta property="og:locale:alternate" content="fr_FR">
+        `
+        const result = parse(html, "http://example.com")
+        expect(result.og?.localeAlternate).toContain('en_GB')
+        expect(result.og?.localeAlternate).toContain('fr_FR')
+    })
+
 })

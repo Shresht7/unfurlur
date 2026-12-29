@@ -87,7 +87,13 @@ export interface OpenGraphData {
     video?: OpenGraphVideo,
 
     /** The word that appears before this object's title in a sentence. */
-    determiner?: 'a' | 'an' | 'the' | "" | "auto" = ""
+    determiner?: 'a' | 'an' | 'the' | "" | "auto" = "",
+
+    /** The locale these tags are marked up in. Of the format language_TERRITORY. Defaults to `en_US` */
+    locale?: string,
+
+    /** An array of other locales this page is available in */
+    localeAlternate?: string[]
 }
 
 export interface OpenGraphImage {

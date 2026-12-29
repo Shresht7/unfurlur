@@ -51,6 +51,9 @@ export function parse(html, url) {
     /** @type {OpenGraphVideo} */
     const ogVideo = {}
 
+    /** @type {string[]} */
+    const localeAlternate = []
+
     const parser = new Parser({
         onopentag(name, attributes) {
             if (name === 'title' && !titleCaptured) {
@@ -120,6 +123,14 @@ export function parse(html, url) {
                 if (metaName === 'og:determiner') {
                     openGraph.determiner = /** @type {OpenGraphData["determiner"]} */ (content)
                 }
+
+                if (metaName === 'og:locale') {
+                    openGraph.locale = /** @type {OpenGraphData["locale"]} */ (content)
+                }
+                if (metaName === 'og:locale:alternate') {
+                    localeAlternate.push(content)
+                }
+
             }
 
             if (name === 'link' && attributes.rel) {
@@ -171,6 +182,14 @@ export function parse(html, url) {
 
     if (!openGraph.determiner) {
         openGraph.determiner = ""
+    }
+
+    if (!openGraph.locale) {
+        openGraph.locale = "en_US"
+    }
+
+    if (localeAlternate.length > 0) {
+        openGraph.localeAlternate = localeAlternate
     }
 
     return {

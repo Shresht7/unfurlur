@@ -5,8 +5,8 @@
   "license": "MIT",
   "author": "Shresht7",
   "type": "module",
-  "main": "index.js",
-  "types": "index.d.ts",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
   "scripts": {
     "test": "vitest"
   },

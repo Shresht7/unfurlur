@@ -3,6 +3,7 @@
 /** @typedef {import('./index.js').UnfurlResult} UnfurlResult */
 
 import { Parser } from 'htmlparser2'
+import { resolveURL } from './helpers.js'
 
 /**
  * Parse html content for metadata
@@ -70,21 +71,5 @@ export function parse(html, url) {
         favicon,
         icon,
         appleTouchIcon
-    }
-}
-
-/**
- * Resolve a URL relative to a base URL
- * @param {string | undefined} href 
- * @param {string | URL} baseUrl 
- * @returns string | undefined
- */
-function resolveURL(href, baseUrl) {
-    href = href?.trim()
-    if (!href) { return undefined }
-    try {
-        return new URL(href, baseUrl).href
-    } catch {
-        return undefined
     }
 }

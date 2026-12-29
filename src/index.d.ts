@@ -74,11 +74,14 @@ export interface OpenGraphData {
     /** The name of the site of which this object is a part of */
     siteName?: string,
 
+    /** The type of the object. e.g. "website", "article", "music.playlist", "video.movie" etc.  */
+    type?: OpenGraphType,
+
     /** Image urls that represent this open-graph object. Is an array of {@link OpenGraphImage} */
     images?: OpenGraphImage[],
 
-    /** The type of the object. e.g. "website", "article", "music.playlist", "video.movie" etc.  */
-    type?: OpenGraphType,
+    /** A URL to an audio file to accompany this object */
+    audio?: OpenGraphAudio,
 }
 
 export interface OpenGraphImage {
@@ -86,6 +89,12 @@ export interface OpenGraphImage {
     width?: number,
     height?: number,
     alt?: string
+}
+
+export interface OpenGraphAudio {
+    url?: string,
+    secureUrl?: string,
+    type?: string
 }
 
 export type OpenGraphType =

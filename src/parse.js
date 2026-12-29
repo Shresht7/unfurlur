@@ -2,8 +2,9 @@
 
 /** @typedef {import('./index.js').UnfurlResult} UnfurlResult */
 /** @typedef {import('./index.js').OpenGraphData} OpenGraphData */
-/** @typedef {import('./index.js').OpenGraphImage} OpenGraphImage */
 /** @typedef {import('./index.js').OpenGraphType} OpenGraphType */
+/** @typedef {import('./index.js').OpenGraphImage} OpenGraphImage */
+/** @typedef {import('./index.js').OpenGraphAudio} OpenGraphAudio */
 
 import { Parser } from 'htmlparser2'
 import { parsePositiveInteger, resolveURL } from './helpers.js'
@@ -43,6 +44,9 @@ export function parse(html, url) {
     /** @type {OpenGraphImage[]} */
     const ogImages = []
 
+    /** @type {OpenGraphAudio} */
+    const ogAudio = {}
+
     const parser = new Parser({
         onopentag(name, attributes) {
             if (name === 'title' && !titleCaptured) {
@@ -63,6 +67,10 @@ export function parse(html, url) {
                 if (!openGraph.url && metaName === 'og:url') { openGraph.url = resolveURL(content, url) }
                 if (!openGraph.siteName && metaName === 'og:site_name') { openGraph.siteName = content }
 
+                if (metaName === 'og:type') {
+                    openGraph.type = /** @type {OpenGraphType} */ (content)
+                }
+
                 if (metaName === 'og:image' || metaName === 'og:image:url') {
                     const imgUrl = resolveURL(content, url)
                     if (imgUrl) { ogImages.push({ url: imgUrl }) }
@@ -79,8 +87,14 @@ export function parse(html, url) {
                     ogImages[ogImages.length - 1].alt = content
                 }
 
-                if (metaName === 'og:type') {
-                    openGraph.type = /** @type {OpenGraphType} */ (content)
+                if (metaName === 'og:audio') {
+                    ogAudio.url = resolveURL(content, url)
+                }
+                if (metaName === 'og:audio:secure_url') {
+                    ogAudio.secureUrl = resolveURL(content, url)
+                }
+                if (metaName === 'og:audio:type') {
+                    ogAudio.type = content
                 }
             }
 
@@ -122,6 +136,10 @@ export function parse(html, url) {
         openGraph.images = ogImages
     }
     const image = ogImages?.[0]
+
+    if (ogAudio.url) {
+        openGraph.audio = ogAudio
+    }
 
     return {
         url: url.href,

@@ -375,4 +375,22 @@ describe('open graph protocol', () => {
         expect(result.og?.type).toBe('article')
     })
 
+    it('extracts og:audio', () => {
+        const html = `<meta property="og:audio" content="audio.mp3">`
+        const result = parse(html, "http://example.com")
+        expect(result.og?.audio?.url).toBe('http://example.com/audio.mp3')
+    })
+
+    it('extracts og:audio secure_url and type', () => {
+        const html = `
+            <meta property="og:audio" content="audio.mp3">
+            <meta property="og:audio:secure_url" content="https://example.com/audio.mp3">
+            <meta property="og:audio:type" content="audio/mpeg">
+        `
+        const result = parse(html, "http://example.com")
+        expect(result.og?.audio?.url).toBe('http://example.com/audio.mp3')
+        expect(result.og?.audio?.secureUrl).toBe('https://example.com/audio.mp3')
+        expect(result.og?.audio?.type).toBe('audio/mpeg')
+    })
+
 })

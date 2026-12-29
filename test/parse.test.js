@@ -369,4 +369,10 @@ describe('open graph protocol', () => {
         expect(result.og?.images?.[0].height).toBe(undefined)
     })
 
+    it('extracts og:type', () => {
+        const html = `<meta property="og:type" content="article">`
+        const result = parse(html, "http://example.com")
+        expect(result.og?.type).toBe('article')
+    })
+
 })

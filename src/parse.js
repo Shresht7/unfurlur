@@ -3,6 +3,7 @@
 /** @typedef {import('./index.js').UnfurlResult} UnfurlResult */
 /** @typedef {import('./index.js').OpenGraphData} OpenGraphData */
 /** @typedef {import('./index.js').OpenGraphImage} OpenGraphImage */
+/** @typedef {import('./index.js').OpenGraphType} OpenGraphType */
 
 import { Parser } from 'htmlparser2'
 import { parsePositiveInteger, resolveURL } from './helpers.js'
@@ -76,6 +77,10 @@ export function parse(html, url) {
                 }
                 if (metaName === 'og:image:alt' && ogImages.length > 0) {
                     ogImages[ogImages.length - 1].alt = content
+                }
+
+                if (metaName === 'og:type') {
+                    openGraph.type = /** @type {OpenGraphType} */ (content)
                 }
             }
 

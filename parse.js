@@ -50,3 +50,19 @@ export function parse(html, url) {
 
     return { url, title, description }
 }
+
+/**
+ * Resolve a URL relative to a base URL
+ * @param {string | undefined} href 
+ * @param {string} baseUrl 
+ * @returns string | null
+ */
+function resolveURL(href, baseUrl) {
+    href = href?.trim()
+    if (!href) { return null }
+    try {
+        return new URL(href, baseUrl).href
+    } catch {
+        return null
+    }
+}

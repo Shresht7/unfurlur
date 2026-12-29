@@ -1,25 +1,20 @@
-/** @import { FetchResult, UnfurlResult } from './index.d.ts' */
+// @ts-check
+
+/** @typedef {import('./index.js').FetchResult} FetchResult */
+/** @typedef {import('./index.js').UnfurlResult} UnfurlResult */
+/** @typedef {import('./index.js').FetchOptions} FetchOptions */
+
+import { parse } from './parse.js'
 
 /**
  * Unfurl the given URL to get its metadata
  * @param {string | URL} url The URL to unfurl
  * @param {FetchOptions} [options] Fetch options
- * @returns {UnfurlResult}
+ * @returns {Promise<UnfurlResult>}
  */
 export async function unfurl(url, options) {
     const { html } = await fetchHTML(url, options)
     return parse(html, url)
-}
-
-/**
- * Parse html content for metadata
- * @param {string} html The html content
- * @param {URL} url The page URL
- * @returns {UnfurlResult}
- */
-export function parse(html, url) {
-    const title = html.match(/<title>(.*?)<\/title>/)?.[1]
-    return { url, title }
 }
 
 /**
@@ -38,5 +33,6 @@ export async function fetchHTML(url, options) {
     }
 
     const html = await response.text()
-    return { html, url: response.url || url }
+    const resolvedUrl = response.url ? new URL(response.url) : url
+    return { html, url: resolvedUrl }
 }

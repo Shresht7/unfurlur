@@ -1,3 +1,5 @@
+// TODO: Improve doc-comments
+
 /** Result of unfurling a URL */
 export interface UnfurlResult {
     url: URL, // ? Maybe a string is better than returning the full URL object?
@@ -22,6 +24,9 @@ export interface UnfurlResult {
 
     /** Canonical URL of the page */
     canonicalUrl?: string,
+
+    /** Theme color of the page */
+    themeColor?: string,
 }
 
 /** Result of fetchHTML */

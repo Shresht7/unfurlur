@@ -31,6 +31,9 @@ export function parse(html, url) {
     /** @type {string | undefined} */
     let canonicalUrl
 
+    /** @type {string | undefined} */
+    let themeColor
+
     const parser = new Parser({
         onopentag(name, attributes) {
             if (name === 'title' && !titleCaptured) {
@@ -43,6 +46,7 @@ export function parse(html, url) {
                 if (!content) { return }
                 if (!description && metaName === 'description') { description = content }
                 if (!author && metaName === 'author') { author = content }
+                if (!themeColor && metaName === 'theme-color') { themeColor = content }
             }
 
             if (name === 'link' && attributes.rel) {
@@ -85,6 +89,7 @@ export function parse(html, url) {
         icon,
         appleTouchIcon,
         author,
-        canonicalUrl
+        canonicalUrl,
+        themeColor
     }
 }

@@ -6,6 +6,10 @@ import { describe, it, expect } from 'vitest'
 
 describe('parse', () => {
 
+    // ===
+    // URL
+    // ===
+
     describe('url', () => {
 
         it('returns the base url', () => {
@@ -16,6 +20,10 @@ describe('parse', () => {
         })
 
     })
+
+    // =====
+    // TITLE
+    // =====
 
     describe('title', () => {
 
@@ -49,6 +57,9 @@ describe('parse', () => {
 
     })
 
+    // ===========
+    // DESCRIPTION
+    // ===========
 
     describe('description', () => {
 
@@ -150,6 +161,35 @@ describe('parse', () => {
             const url = new URL('http://example.com')
             const result = parse(html, url)
             expect(result.favicon).toBe('http://example.com/favicon.ico')
+        })
+
+    })
+
+    // =============
+    // CANONICAL URL
+    // =============
+
+    describe('canonical url', () => {
+
+        it('extracts absolute canonical url', () => {
+            const html = '<html><link rel="canonical" href="http://example.com/posts/1"></html>'
+            const url = new URL('http://example.com/posts/1')
+            const result = parse(html, url)
+            expect(result.canonicalUrl).toBe('http://example.com/posts/1')
+        })
+
+        it('resolves relative canonical url against base url', () => {
+            const html = '<html><link rel="canonical" href="/posts/1"></html>'
+            const url = new URL('http://example.com')
+            const result = parse(html, url)
+            expect(result.canonicalUrl).toBe('http://example.com/posts/1')
+        })
+
+        it('ignores empty canonical href', () => {
+            const html = '<html><link rel="canonical" href=""></html>'
+            const url = new URL('http://example.com')
+            const result = parse(html, url)
+            expect(result.canonicalUrl).toBe(undefined)
         })
 
     })

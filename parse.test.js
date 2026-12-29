@@ -109,5 +109,33 @@ describe('parse', () => {
             const result = parse(html, url)
             expect(result.appleTouchIcon).toBe(undefined)
         })
+
+        it('extracts favicon', () => {
+            const html = '<html><link rel="icon" href="/favicon.ico"></html>'
+            const url = new URL('http://example.com')
+            const result = parse(html, url)
+            expect(result.favicon).toBe('http://example.com/favicon.ico')
+        })
+
+        it('omits favicon when missing', () => {
+            const html = '<html></html>'
+            const url = new URL('http://example.com')
+            const result = parse(html, url)
+            expect(result.favicon).toBe(undefined)
+        })
+
+        it('uses apple touch icon as favicon if icon missing', () => {
+            const html = '<html><link rel="apple-touch-icon" href="/icon.png"></html>'
+            const url = new URL('http://example.com')
+            const result = parse(html, url)
+            expect(result.favicon).toBe('http://example.com/icon.png')
+        })
+
+        it('prefers icon over apple touch icon', () => {
+            const html = '<html><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/icon.png"></html>'
+            const url = new URL('http://example.com')
+            const result = parse(html, url)
+            expect(result.favicon).toBe('http://example.com/favicon.ico')
+        })
     })
 })

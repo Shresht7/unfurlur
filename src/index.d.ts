@@ -27,6 +27,9 @@ export interface UnfurlResult {
 
     /** Theme color of the page */
     themeColor?: string,
+
+    /** Open-Graph data */
+    og?: OpenGraphData
 }
 
 /** Result of fetchHTML */
@@ -47,3 +50,14 @@ export function unfurl(url: string | URL, options?: FetchOptions): Promise<Unfur
 
 /** Fetch the HTML contents of the page at the given URL */
 export function fetchHTML(url: string | URL, options?: FetchOptions): Promise<FetchResult>
+
+// ----------
+// OPEN-GRAPH
+// ----------
+
+export interface OpenGraphData {
+    title?: string,
+    description?: string,
+    url?: string,
+    siteName?: string,
+}

@@ -5,6 +5,7 @@
 /** @typedef {import('./index.js').FetchOptions} FetchOptions */
 
 import { parse } from './parse.js'
+import { fetchHTML } from './helpers.js'
 
 /**
  * Unfurl the given URL to get its metadata
@@ -15,24 +16,4 @@ import { parse } from './parse.js'
 export async function unfurl(url, options) {
     const { html } = await fetchHTML(url, options)
     return parse(html, url)
-}
-
-/**
- * Fetch the html contents of the page at the given url
- * @param {string | URL} url The url to get the html for
- * @param {FetchOptions} [options] Fetch options
- * @returns {Promise<FetchResult>} The html content of the page
- */
-export async function fetchHTML(url, options) {
-    url = new URL(url)
-    const fetch = options?.fetch ?? globalThis.fetch
-    const response = await fetch(url)
-
-    if (!response.ok) {
-        throw new Error(`HTTP ${response.status} ${response.statusText}`)
-    }
-
-    const html = await response.text()
-    const resolvedUrl = response.url ? new URL(response.url) : url
-    return { html, url: resolvedUrl }
 }

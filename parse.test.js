@@ -5,34 +5,40 @@ import { parse } from './parse.js'
 import { describe, it, expect } from 'vitest'
 
 describe('parse', () => {
-    const html = '<html><title>Test</title></html>'
-    const url = new URL('http://example.com')
 
     it('returns the base url', () => {
+        const html = '<html><title>Test</title></html>'
+        const url = new URL('http://example.com')
         const result = parse(html, url)
         expect(result.url).toBe(url)
     })
 
     it('returns the title', () => {
+        const html = '<html><title>Test</title></html>'
+        const url = new URL('http://example.com')
         const result = parse(html, url)
         expect(result.title).toBe('Test')
     })
 
     it('extracts and trims the title', () => {
         const html = '<html><title>  Hello World  </title></html>'
+        const url = new URL('http://example.com')
         const result = parse(html, url)
         expect(result.title).toBe('Hello World')
     })
 
     it('decodes HTML entries split across text chunks', () => {
         const html = '<html><title>Tom &amp; Jerry</title></html>'
+        const url = new URL('http://example.com')
         const result = parse(html, url)
         expect(result.title).toBe('Tom & Jerry')
     })
 
     it('omits the title when missing or empty', () => {
         const html = '<html></html>'
+        const url = new URL('http://example.com')
         const result = parse(html, url)
         expect(result.title).toBe('')
     })
+
 })

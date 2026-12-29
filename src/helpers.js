@@ -1,22 +1,3 @@
-// @ts-check
-
-/** @typedef {import('./index.js').FetchResult} FetchResult */
-/** @typedef {import('./index.js').UnfurlResult} UnfurlResult */
-/** @typedef {import('./index.js').FetchOptions} FetchOptions */
-
-import { parse } from './parse.js'
-
-/**
- * Unfurl the given URL to get its metadata
- * @param {string | URL} url The URL to unfurl
- * @param {FetchOptions} [options] Fetch options
- * @returns {Promise<UnfurlResult>}
- */
-export async function unfurl(url, options) {
-    const { html } = await fetchHTML(url, options)
-    return parse(html, url)
-}
-
 /**
  * Fetch the html contents of the page at the given url
  * @param {string | URL} url The url to get the html for
@@ -35,4 +16,20 @@ export async function fetchHTML(url, options) {
     const html = await response.text()
     const resolvedUrl = response.url ? new URL(response.url) : url
     return { html, url: resolvedUrl }
+}
+
+/**
+ * Resolve a URL relative to a base URL
+ * @param {string | undefined} href 
+ * @param {string | URL} baseUrl 
+ * @returns string | undefined
+ */
+export function resolveURL(href, baseUrl) {
+    href = href?.trim()
+    if (!href) { return undefined }
+    try {
+        return new URL(href, baseUrl).href
+    } catch {
+        return undefined
+    }
 }

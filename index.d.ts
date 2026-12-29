@@ -17,3 +17,9 @@ export interface FetchResult {
 export interface FetchOptions {
     fetch?: typeof globalThis.fetch
 }
+
+/** Unfurl the given URL to get its metadata */
+export function unfurl(url: string | URL, options?: FetchOptions): Promise<UnfurlResult>
+
+/** Fetch the HTML contents of the page at the given URL */
+export function fetchHTML(url: string | URL, options?: FetchOptions): Promise<FetchResult>

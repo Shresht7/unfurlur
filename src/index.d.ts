@@ -82,6 +82,9 @@ export interface OpenGraphData {
 
     /** A URL to an audio file to accompany this object */
     audio?: OpenGraphAudio,
+
+    /** A URL to a video file to accompany this object */
+    video?: OpenGraphVideo,
 }
 
 export interface OpenGraphImage {
@@ -95,6 +98,14 @@ export interface OpenGraphAudio {
     url?: string,
     secureUrl?: string,
     type?: string
+}
+
+export interface OpenGraphVideo {
+    url?: string,
+    secureUrl?: string,
+    type?: string,
+    width?: number,
+    height?: number
 }
 
 export type OpenGraphType =

@@ -393,4 +393,22 @@ describe('open graph protocol', () => {
         expect(result.og?.audio?.type).toBe('audio/mpeg')
     })
 
+    it('extracts og:video', () => {
+        const html = `<meta property="og:video" content="video.mp4">`
+        const result = parse(html, "http://example.com")
+        expect(result.og?.video?.url).toBe('http://example.com/video.mp4')
+    })
+
+    it('extracts og:video with other metadata', () => {
+        const html = `
+            <meta property="og:video" content="video.mp4">
+            <meta property="og:video:width" content="640">
+            <meta property="og:video:height" content="360">
+        `
+        const result = parse(html, "http://example.com")
+        expect(result.og?.video?.url).toBe('http://example.com/video.mp4')
+        expect(result.og?.video?.width).toBe(640)
+        expect(result.og?.video?.height).toBe(360)
+    })
+
 })

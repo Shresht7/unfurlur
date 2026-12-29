@@ -5,6 +5,7 @@
 /** @typedef {import('./index.js').OpenGraphType} OpenGraphType */
 /** @typedef {import('./index.js').OpenGraphImage} OpenGraphImage */
 /** @typedef {import('./index.js').OpenGraphAudio} OpenGraphAudio */
+/** @typedef {import('./index.js').OpenGraphVideo} OpenGraphVideo */
 
 import { Parser } from 'htmlparser2'
 import { parsePositiveInteger, resolveURL } from './helpers.js'
@@ -46,6 +47,9 @@ export function parse(html, url) {
 
     /** @type {OpenGraphAudio} */
     const ogAudio = {}
+
+    /** @type {OpenGraphVideo} */
+    const ogVideo = {}
 
     const parser = new Parser({
         onopentag(name, attributes) {
@@ -96,6 +100,22 @@ export function parse(html, url) {
                 if (metaName === 'og:audio:type') {
                     ogAudio.type = content
                 }
+
+                if (metaName === 'og:video') {
+                    ogVideo.url = resolveURL(content, url)
+                }
+                if (metaName === 'og:video:secure_url') {
+                    ogVideo.secureUrl = resolveURL(content, url)
+                }
+                if (metaName === 'og:video:type') {
+                    ogVideo.type = content
+                }
+                if (metaName === 'og:video:width') {
+                    ogVideo.width = parsePositiveInteger(content)
+                }
+                if (metaName === 'og:video:height') {
+                    ogVideo.height = parsePositiveInteger(content)
+                }
             }
 
             if (name === 'link' && attributes.rel) {
@@ -139,6 +159,10 @@ export function parse(html, url) {
 
     if (ogAudio.url) {
         openGraph.audio = ogAudio
+    }
+
+    if (ogVideo.url) {
+        openGraph.video = ogVideo
     }
 
     return {

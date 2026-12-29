@@ -15,7 +15,7 @@ export async function fetchHTML(url, options) {
 
     const html = await response.text()
     const resolvedUrl = response.url ? new URL(response.url) : url
-    return { html, url: resolvedUrl }
+    return { html, url: resolvedUrl.href }
 }
 
 /**

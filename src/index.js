@@ -14,6 +14,6 @@ import { fetchHTML } from './helpers.js'
  * @returns {Promise<UnfurlResult>}
  */
 export async function unfurl(url, options) {
-    const { html } = await fetchHTML(url, options)
-    return parse(html, url)
+    const { html, url: resolvedUrl } = await fetchHTML(url, options)
+    return parse(html, resolvedUrl)
 }

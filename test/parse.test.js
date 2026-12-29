@@ -16,7 +16,7 @@ describe('parse', () => {
             const html = '<html><title>Test</title></html>'
             const url = new URL('http://example.com')
             const result = parse(html, url)
-            expect(result.url).toStrictEqual(url)
+            expect(result.url).toBe(url.href)
         })
 
     })
@@ -274,7 +274,7 @@ describe('open graph protocol', () => {
         expect(result.og?.siteName).toBe('Example')
         expect(result.title).toBe('Test Title')
         expect(result.description).toBe('Test Description')
-        expect(result.url).toStrictEqual(url)
+        expect(result.url).toBe(url.href)
     })
 
     // ?? Should og:title override html title? maybe it's better to keep them separate?

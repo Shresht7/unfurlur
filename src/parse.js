@@ -124,7 +124,7 @@ export function parse(html, url) {
     const image = ogImages?.[0]
 
     return {
-        url,
+        url: url.href,
         title,
         description,
         favicon,

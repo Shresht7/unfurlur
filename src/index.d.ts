@@ -2,13 +2,13 @@
 
 /** Result of unfurling a URL */
 export interface UnfurlResult {
-    url: URL, // ? Maybe a string is better than returning the full URL object?
+    url: string,
 
     /** Title of the webpage */
     title?: string,
 
     /** Description of the page */
-    description?: string
+    description?: string,
 
     /** Icon of the page */
     icon?: string,
@@ -40,7 +40,7 @@ export interface FetchResult {
     /** HTML content of the page */
     html: string
     /** URL of the page */
-    url: URL
+    url: string
 }
 
 /** Options for fetchHTML */

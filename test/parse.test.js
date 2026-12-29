@@ -1,6 +1,6 @@
 // @ts-check
 
-import { parse } from './parse.js'
+import { parse } from '../src/parse.js'
 
 import { describe, it, expect } from 'vitest'
 

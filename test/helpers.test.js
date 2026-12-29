@@ -1,4 +1,4 @@
-import { fetchHTML } from './helpers.js'
+import { fetchHTML } from '../src/helpers.js'
 import { vi, describe, it, expect } from 'vitest'
 
 describe('fetchHTML', () => {

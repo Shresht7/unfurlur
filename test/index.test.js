@@ -1,7 +1,6 @@
 // @ts-check
 
-import { fetchHTML } from './index.js'
-import { unfurl } from './index.js'
+import { unfurl } from '../src/index.js'
 import { describe, expect, it, vi } from 'vitest'
 
 describe('unfurl', async () => {

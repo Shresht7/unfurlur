@@ -61,11 +61,13 @@ export function parse(html, url) {
     parser.end()
 
     const title = titleBuffer.trim()
+    const favicon = icon ?? appleTouchIcon
 
     return {
         url,
         title,
         description,
+        favicon,
         icon,
         appleTouchIcon
     }

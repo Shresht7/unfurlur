@@ -13,6 +13,9 @@ export interface UnfurlResult {
 
     /** Apple touch icon */
     appleTouchIcon?: string,
+
+    /** Favicon of the page */
+    favicon?: string
 }
 
 /** Result of fetchHTML */

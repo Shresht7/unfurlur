@@ -19,6 +19,11 @@ export function parse(html, url) {
 
     let description = ""
 
+    /** @type {string | undefined} */
+    let icon
+    /** @type {string | undefined} */
+    let appleTouchIcon
+
     const parser = new Parser({
         onopentag(name, attributes) {
             if (name === 'title' && !titleCaptured) {
@@ -28,6 +33,15 @@ export function parse(html, url) {
             if (name === 'meta' && !description && attributes.name?.toLowerCase() === 'description') {
                 const content = attributes.content?.trim()
                 if (content) { description = content }
+            }
+
+            if (name === 'link' && attributes.rel) {
+                const rels = attributes.rel.toLowerCase().split(/\s+/)
+                if (!icon && rels.includes('icon')) {
+                    icon = resolveURL(attributes.href, url)
+                } else if (!appleTouchIcon && (rels.includes('apple-touch-icon') || rels.includes('apple-touch-icon-precomposed'))) {
+                    appleTouchIcon = resolveURL(attributes.href, url)
+                }
             }
         },
         ontext(text) {
@@ -48,21 +62,27 @@ export function parse(html, url) {
 
     const title = titleBuffer.trim()
 
-    return { url, title, description }
+    return {
+        url,
+        title,
+        description,
+        icon,
+        appleTouchIcon
+    }
 }
 
 /**
  * Resolve a URL relative to a base URL
  * @param {string | undefined} href 
- * @param {string} baseUrl 
- * @returns string | null
+ * @param {string | URL} baseUrl 
+ * @returns string | undefined
  */
 function resolveURL(href, baseUrl) {
     href = href?.trim()
-    if (!href) { return null }
+    if (!href) { return undefined }
     try {
         return new URL(href, baseUrl).href
     } catch {
-        return null
+        return undefined
     }
 }

@@ -1,8 +1,8 @@
 // @ts-check
 
-import { describe, expect, it, vi } from 'vitest'
 import { fetchHTML } from './index.js'
 import { unfurl } from './index.js'
+import { describe, expect, it, vi } from 'vitest'
 
 describe('unfurl', async () => {
     it('unfurls a url and returns metadata', async () => {
@@ -12,8 +12,18 @@ describe('unfurl', async () => {
 
         const result = await unfurl('http://example.com', { fetch: mockFetch })
 
-        expect(result.url.toString()).toBe('http://example.com')
+        expect(result.url).toEqual(new URL('http://example.com'))
         expect(result.title).toBe('Test')
+    })
+
+    it('returns the final URL after a redirect', async () => {
+        const response = new Response('<html><title>Test</title></html>', { status: 200 })
+        Object.defineProperty(response, 'url', { value: 'https://example.com/final' })
+        const mockFetch = vi.fn().mockResolvedValue(response)
+
+        const result = await unfurl('http://example.com', { fetch: mockFetch })
+
+        expect(result.url).toEqual(new URL('https://example.com/final'))
     })
 })
 
@@ -40,5 +50,15 @@ describe('fetchHTML', () => {
         await expect(
             fetchHTML('http://example.com', { fetch: mockFetch })
         ).rejects.toThrow("HTTP 404 Not Found")
+    })
+
+    it('returns the final response URL as a URL object', async () => {
+        const response = new Response('hello', { status: 200 })
+        Object.defineProperty(response, 'url', { value: 'https://example.com/final' })
+        const mockFetch = vi.fn().mockResolvedValue(response)
+
+        const result = await fetchHTML(new URL('http://example.com'), { fetch: mockFetch })
+
+        expect(result).toEqual({ html: 'hello', url: new URL('https://example.com/final') })
     })
 })

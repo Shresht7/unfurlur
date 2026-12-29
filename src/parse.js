@@ -116,6 +116,10 @@ export function parse(html, url) {
                 if (metaName === 'og:video:height') {
                     ogVideo.height = parsePositiveInteger(content)
                 }
+
+                if (metaName === 'og:determiner') {
+                    openGraph.determiner = /** @type {OpenGraphData["determiner"]} */ (content)
+                }
             }
 
             if (name === 'link' && attributes.rel) {
@@ -163,6 +167,10 @@ export function parse(html, url) {
 
     if (ogVideo.url) {
         openGraph.video = ogVideo
+    }
+
+    if (!openGraph.determiner) {
+        openGraph.determiner = ""
     }
 
     return {

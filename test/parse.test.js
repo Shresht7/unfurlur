@@ -411,4 +411,16 @@ describe('open graph protocol', () => {
         expect(result.og?.video?.height).toBe(360)
     })
 
+    it('extracts og:determiner', () => {
+        const html = `<meta property="og:determiner" content="the">`
+        const result = parse(html, "http://example.com")
+        expect(result.og?.determiner).toBe('the')
+    })
+
+    it('og:determiner defaults to empty string', () => {
+        const html = `<html></html>`
+        const result = parse(html, "http://example.com")
+        expect(result.og?.determiner).toBe('')
+    })
+
 })

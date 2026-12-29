@@ -85,6 +85,9 @@ export interface OpenGraphData {
 
     /** A URL to a video file to accompany this object */
     video?: OpenGraphVideo,
+
+    /** The word that appears before this object's title in a sentence. */
+    determiner?: 'a' | 'an' | 'the' | "" | "auto" = ""
 }
 
 export interface OpenGraphImage {

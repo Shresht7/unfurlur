@@ -29,7 +29,10 @@ export interface UnfurlResult {
     themeColor?: string,
 
     /** Open-Graph data */
-    og?: OpenGraphData
+    og?: OpenGraphData,
+
+    /** Main Open-Graph image */
+    image?: OpenGraphImage,
 }
 
 /** Result of fetchHTML */
@@ -60,4 +63,12 @@ export interface OpenGraphData {
     description?: string,
     url?: string,
     siteName?: string,
+    images?: OpenGraphImage[]
+}
+
+export interface OpenGraphImage {
+    url: string,
+    width?: number,
+    height?: number,
+    alt?: string
 }

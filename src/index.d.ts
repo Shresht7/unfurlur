@@ -58,12 +58,15 @@ export function fetchHTML(url: string | URL, options?: FetchOptions): Promise<Fe
 // OPEN-GRAPH
 // ----------
 
+// Open Graph Protocol: https://ogp.me/
+
 export interface OpenGraphData {
     title?: string,
     description?: string,
     url?: string,
     siteName?: string,
-    images?: OpenGraphImage[]
+    images?: OpenGraphImage[],
+    type?: OpenGraphType,
 }
 
 export interface OpenGraphImage {
@@ -72,3 +75,20 @@ export interface OpenGraphImage {
     height?: number,
     alt?: string
 }
+
+export type OpenGraphType =
+    | "website"
+    | "article"
+    | "book"
+    | "music.song"
+    | "music.album"
+    | "music.playlist"
+    | "music.radio_station"
+    | "video.movie"
+    | "video.episode"
+    | "video.tv_show"
+    | "video.other"
+    | "payment.link"
+    | "profile"
+
+// ?? Arbitrary Open Graph types might exist

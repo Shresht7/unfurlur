@@ -1,7 +1,7 @@
-// TODO: Improve doc-comments
-
 /** Result of unfurling a URL */
 export interface UnfurlResult {
+
+    /** The requested URL */
     url: string,
 
     /** Title of the webpage */
@@ -61,11 +61,23 @@ export function fetchHTML(url: string | URL, options?: FetchOptions): Promise<Fe
 // Open Graph Protocol: https://ogp.me/
 
 export interface OpenGraphData {
+
+    /** Title of the open-graph object as it should appear */
     title?: string,
+
+    /** A short description of the open-graph object */
     description?: string,
+
+    /** The canonical url of the object that will be used as the permanent ID in the graph */
     url?: string,
+
+    /** The name of the site of which this object is a part of */
     siteName?: string,
+
+    /** Image urls that represent this open-graph object. Is an array of {@link OpenGraphImage} */
     images?: OpenGraphImage[],
+
+    /** The type of the object. e.g. "website", "article", "music.playlist", "video.movie" etc.  */
     type?: OpenGraphType,
 }
 

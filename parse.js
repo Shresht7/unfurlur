@@ -17,10 +17,17 @@ export function parse(html, url) {
     let titleBuffer = ""
     let titleCaptured = false
 
+    let description = ""
+
     const parser = new Parser({
-        onopentag(name) {
+        onopentag(name, attributes) {
             if (name === 'title' && !titleCaptured) {
                 inTitle = true
+            }
+
+            if (name === 'meta' && !description && attributes.name?.toLowerCase() === 'description') {
+                const content = attributes.content?.trim()
+                if (content) { description = content }
             }
         },
         ontext(text) {
@@ -41,5 +48,5 @@ export function parse(html, url) {
 
     const title = titleBuffer.trim()
 
-    return { url, title }
+    return { url, title, description }
 }

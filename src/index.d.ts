@@ -17,6 +17,9 @@ export interface UnfurlResult {
     /** Favicon of the page */
     favicon?: string,
 
+    /** Author of the page */
+    author?: string,
+
     /** Canonical URL of the page */
     canonicalUrl?: string,
 }

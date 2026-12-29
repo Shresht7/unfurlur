@@ -26,6 +26,9 @@ export function parse(html, url) {
     let appleTouchIcon
 
     /** @type {string | undefined} */
+    let author
+
+    /** @type {string | undefined} */
     let canonicalUrl
 
     const parser = new Parser({
@@ -34,9 +37,12 @@ export function parse(html, url) {
                 inTitle = true
             }
 
-            if (name === 'meta' && !description && attributes.name?.toLowerCase() === 'description') {
+            if (name === 'meta' && attributes.name) {
+                const metaName = attributes.name?.toLowerCase()
                 const content = attributes.content?.trim()
-                if (content) { description = content }
+                if (!content) { return }
+                if (!description && metaName === 'description') { description = content }
+                if (!author && metaName === 'author') { author = content }
             }
 
             if (name === 'link' && attributes.rel) {
@@ -78,6 +84,7 @@ export function parse(html, url) {
         favicon,
         icon,
         appleTouchIcon,
+        author,
         canonicalUrl
     }
 }

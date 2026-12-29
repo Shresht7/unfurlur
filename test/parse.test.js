@@ -165,6 +165,34 @@ describe('parse', () => {
 
     })
 
+    // ======
+    // AUTHOR
+    // ======
+
+    describe('author', () => {
+
+        it('extracts author', () => {
+            const html = '<html><meta name="author" content="John Doe"></html>'
+            const url = new URL('http://example.com')
+            const result = parse(html, url)
+            expect(result.author).toBe('John Doe')
+        })
+
+        it('handles case-insensitive meta author', () => {
+            const html = '<html><meta name="AUTHOR" content="Jane Doe"></html>'
+            const url = new URL('http://example.com')
+            const result = parse(html, url)
+            expect(result.author).toBe('Jane Doe')
+        })
+
+        it('omits author when missing', () => {
+            const html = '<html></html>'
+            const url = new URL('http://example.com')
+            const result = parse(html, url)
+            expect(result.author).toBe(undefined)
+        })
+    })
+
     // =============
     // CANONICAL URL
     // =============

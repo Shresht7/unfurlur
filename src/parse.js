@@ -2,9 +2,10 @@
 
 /** @typedef {import('./index.js').UnfurlResult} UnfurlResult */
 /** @typedef {import('./index.js').OpenGraphData} OpenGraphData */
+/** @typedef {import('./index.js').OpenGraphImage} OpenGraphImage */
 
 import { Parser } from 'htmlparser2'
-import { resolveURL } from './helpers.js'
+import { parsePositiveInteger, resolveURL } from './helpers.js'
 
 /**
  * Parse html content for metadata
@@ -38,6 +39,9 @@ export function parse(html, url) {
     /** @type {OpenGraphData} */
     const openGraph = {}
 
+    /** @type {OpenGraphImage[]} */
+    const ogImages = []
+
     const parser = new Parser({
         onopentag(name, attributes) {
             if (name === 'title' && !titleCaptured) {
@@ -48,13 +52,31 @@ export function parse(html, url) {
                 const metaName = (attributes.property ?? attributes.name)?.toLowerCase()
                 const content = attributes.content?.trim()
                 if (!content) { return }
+
                 if (!metaDescription && metaName === 'description') { metaDescription = content }
                 if (!author && metaName === 'author') { author = content }
                 if (!themeColor && metaName === 'theme-color') { themeColor = content }
+
                 if (!openGraph.title && metaName === 'og:title') { openGraph.title = content }
                 if (!openGraph.description && metaName === 'og:description') { openGraph.description = content }
                 if (!openGraph.url && metaName === 'og:url') { openGraph.url = resolveURL(content, url) }
                 if (!openGraph.siteName && metaName === 'og:site_name') { openGraph.siteName = content }
+
+                if (metaName === 'og:image' || metaName === 'og:image:url') {
+                    const imgUrl = resolveURL(content, url)
+                    if (imgUrl) { ogImages.push({ url: imgUrl }) }
+                }
+                if (metaName === 'og:image:width' && ogImages.length > 0) {
+                    const width = parsePositiveInteger(content)
+                    if (width) { ogImages[ogImages.length - 1].width = width }
+                }
+                if (metaName === 'og:image:height' && ogImages.length > 0) {
+                    const height = parsePositiveInteger(content)
+                    if (height) { ogImages[ogImages.length - 1].height = height }
+                }
+                if (metaName === 'og:image:alt' && ogImages.length > 0) {
+                    ogImages[ogImages.length - 1].alt = content
+                }
             }
 
             if (name === 'link' && attributes.rel) {
@@ -91,6 +113,11 @@ export function parse(html, url) {
     const description = openGraph.description ?? metaDescription
     const favicon = icon ?? appleTouchIcon
 
+    if (ogImages.length > 0) {
+        openGraph.images = ogImages
+    }
+    const image = ogImages?.[0]
+
     return {
         url,
         title,
@@ -101,6 +128,7 @@ export function parse(html, url) {
         author,
         canonicalUrl,
         themeColor,
-        og: openGraph
+        og: openGraph,
+        image,
     }
 }

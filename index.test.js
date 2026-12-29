@@ -1,5 +1,7 @@
+// @ts-check
+
 import { describe, expect, it, vi } from 'vitest'
-import { fetchHTML, parse } from './index.js'
+import { fetchHTML } from './index.js'
 import { unfurl } from './index.js'
 
 describe('unfurl', async () => {
@@ -11,21 +13,6 @@ describe('unfurl', async () => {
         const result = await unfurl('http://example.com', { fetch: mockFetch })
 
         expect(result.url.toString()).toBe('http://example.com')
-        expect(result.title).toBe('Test')
-    })
-})
-
-describe('parse', () => {
-    const html = '<html><title>Test</title></html>'
-    const url = new URL('http://example.com')
-
-    it('returns the base url', () => {
-        const result = parse(html, url)
-        expect(result.url).toBe(url)
-    })
-
-    it('returns the title', () => {
-        const result = parse(html, url)
         expect(result.title).toBe('Test')
     })
 })

@@ -1,5 +1,7 @@
 /** @import { FetchResult, UnfurlResult } from './index.d.ts' */
 
+import { parse } from './parse.js'
+
 /**
  * Unfurl the given URL to get its metadata
  * @param {string | URL} url The URL to unfurl
@@ -9,17 +11,6 @@
 export async function unfurl(url, options) {
     const { html } = await fetchHTML(url, options)
     return parse(html, url)
-}
-
-/**
- * Parse html content for metadata
- * @param {string} html The html content
- * @param {URL} url The page URL
- * @returns {UnfurlResult}
- */
-export function parse(html, url) {
-    const title = html.match(/<title>(.*?)<\/title>/)?.[1]
-    return { url, title }
 }
 
 /**

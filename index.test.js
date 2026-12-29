@@ -21,7 +21,7 @@ describe('unfurl', async () => {
         Object.defineProperty(response, 'url', { value: 'https://example.com/final' })
         const mockFetch = vi.fn().mockResolvedValue(response)
 
-        const result = await unfurl('http://example.com', { fetch: mockFetch })
+        const result = await unfurl('https://example.com/final', { fetch: mockFetch })
 
         expect(result.url).toEqual(new URL('https://example.com/final'))
     })

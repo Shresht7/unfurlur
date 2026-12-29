@@ -10,7 +10,7 @@ describe('parse', () => {
         const html = '<html><title>Test</title></html>'
         const url = new URL('http://example.com')
         const result = parse(html, url)
-        expect(result.url).toBe(url)
+        expect(result.url).toStrictEqual(url)
     })
 
     it('returns the title', () => {

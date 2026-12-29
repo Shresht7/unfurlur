@@ -1,6 +1,7 @@
 // @ts-check
 
 /** @typedef {import('./index.js').UnfurlResult} UnfurlResult */
+/** @typedef {import('./index.js').OpenGraphData} OpenGraphData */
 
 import { Parser } from 'htmlparser2'
 import { resolveURL } from './helpers.js'
@@ -18,7 +19,7 @@ export function parse(html, url) {
     let titleBuffer = ""
     let titleCaptured = false
 
-    let description = ""
+    let metaDescription = ""
 
     /** @type {string | undefined} */
     let icon
@@ -34,19 +35,26 @@ export function parse(html, url) {
     /** @type {string | undefined} */
     let themeColor
 
+    /** @type {OpenGraphData} */
+    const openGraph = {}
+
     const parser = new Parser({
         onopentag(name, attributes) {
             if (name === 'title' && !titleCaptured) {
                 inTitle = true
             }
 
-            if (name === 'meta' && attributes.name) {
-                const metaName = attributes.name?.toLowerCase()
+            if (name === 'meta') {
+                const metaName = (attributes.property ?? attributes.name)?.toLowerCase()
                 const content = attributes.content?.trim()
                 if (!content) { return }
-                if (!description && metaName === 'description') { description = content }
+                if (!metaDescription && metaName === 'description') { metaDescription = content }
                 if (!author && metaName === 'author') { author = content }
                 if (!themeColor && metaName === 'theme-color') { themeColor = content }
+                if (!openGraph.title && metaName === 'og:title') { openGraph.title = content }
+                if (!openGraph.description && metaName === 'og:description') { openGraph.description = content }
+                if (!openGraph.url && metaName === 'og:url') { openGraph.url = resolveURL(content, url) }
+                if (!openGraph.siteName && metaName === 'og:site_name') { openGraph.siteName = content }
             }
 
             if (name === 'link' && attributes.rel) {
@@ -78,7 +86,9 @@ export function parse(html, url) {
     parser.write(html)
     parser.end()
 
-    const title = titleBuffer.trim()
+    const htmlTitle = titleBuffer.trim()
+    const title = openGraph.title ?? htmlTitle
+    const description = openGraph.description ?? metaDescription
     const favicon = icon ?? appleTouchIcon
 
     return {
@@ -90,6 +100,7 @@ export function parse(html, url) {
         appleTouchIcon,
         author,
         canonicalUrl,
-        themeColor
+        themeColor,
+        og: openGraph
     }
 }

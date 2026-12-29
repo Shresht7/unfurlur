@@ -252,3 +252,56 @@ describe('parse', () => {
     })
 
 })
+
+// ===================
+// OPEN GRAPH PROTOCOL
+// ===================
+
+describe('open graph protocol', () => {
+
+    it('extracts open-graph text and url tags', () => {
+        const html = `
+            <meta property="og:title" content="Test Title">
+            <meta property="og:url" content="/articles/1">
+            <meta property="og:description" content="Test Description">
+            <meta property="og:site_name" content="Example">
+        `
+        const url = new URL("https://example.com/articles/1?ref=home")
+        const result = parse(html, url)
+        expect(result.og?.title).toBe('Test Title')
+        expect(result.og?.url).toBe('https://example.com/articles/1')
+        expect(result.og?.description).toBe('Test Description')
+        expect(result.og?.siteName).toBe('Example')
+        expect(result.title).toBe('Test Title')
+        expect(result.description).toBe('Test Description')
+        expect(result.url).toStrictEqual(url)
+    })
+
+    // ?? Should og:title override html title? maybe it's better to keep them separate?
+    it('prefers og:title and og:description over standard HTML tags', () => {
+        const html = `
+            <title>HTML Title</title>
+            <meta name="description" content="HTML Desc">
+            <meta property="og:description" content="OG Desc">
+            <meta property="og:title" content="OG Title">
+        `
+        const url = new URL('http://example.com')
+        const result = parse(html, url)
+        expect(result.title).toBe('OG Title')
+        expect(result.description).toBe('OG Desc')
+        expect(result.og?.title).toBe('OG Title')
+        expect(result.og?.description).toBe('OG Desc')
+    })
+
+    it('supports open-graph tags declared with name instead of property', () => {
+        const html = `
+            <meta name="og:title" content="OG Title">
+            <meta name="og:description" content="OG Desc">
+        `
+        const url = new URL('http://example.com')
+        const result = parse(html, url)
+        expect(result.og?.title).toBe('OG Title')
+        expect(result.og?.description).toBe('OG Desc')
+    })
+
+})

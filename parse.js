@@ -29,7 +29,7 @@ export function parse(html, url) {
             }
         },
         onclosetag(name) {
-            if (name === 'title') {
+            if (name === 'title' && inTitle) {
                 inTitle = false
                 titleCaptured = true
             }

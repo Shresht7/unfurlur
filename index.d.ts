@@ -1,8 +1,12 @@
 /** Result of unfurling a URL */
 export interface UnfurlResult {
     url: URL, // ? Maybe a string is better than returning the full URL object?
+
     /** Title of the webpage */
-    title?: string
+    title?: string,
+
+    /** Description of the page */
+    description?: string
 }
 
 /** Result of fetchHTML */

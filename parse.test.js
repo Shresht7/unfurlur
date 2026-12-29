@@ -41,4 +41,32 @@ describe('parse', () => {
         expect(result.title).toBe('')
     })
 
+    it('extracts the description', () => {
+        const html = '<html><meta name="description" content="Hello"></html>'
+        const url = new URL('http://example.com')
+        const result = parse(html, url)
+        expect(result.description).toBe('Hello')
+    })
+
+    // ?? Should we actually trim the contents?
+    it('trims the description', () => {
+        const html = '<html><meta name="description" content="  Hello  "></html>'
+        const url = new URL('http://example.com')
+        const result = parse(html, url)
+        expect(result.description).toBe('Hello')
+    })
+
+    it('omits description when missing', () => {
+        const html = '<html></html>'
+        const url = new URL('http://example.com')
+        const result = parse(html, url)
+        expect(result.description).toBe('')
+    })
+
+    it('handles case-insensitive description', () => {
+        const html = '<html><meta name="DESCRIPTION" content="Hello"></html>'
+        const url = new URL('http://example.com')
+        const result = parse(html, url)
+        expect(result.description).toBe('Hello')
+    })
 })

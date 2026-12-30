@@ -544,8 +544,8 @@ describe('open graph protocol', () => {
         const result = parse(html, "https://example.com/albums/one")
         expect(result.og?.music).toStrictEqual({
             songs: [
-                { url: "https://example.com/songs/one " },
-                { url: "https://example.com/songs/two " },
+                { url: "https://example.com/songs/one" },
+                { url: "https://example.com/songs/two" },
             ],
             musicians: ["https://example.com/artists/one"],
             releaseDate: "2026-01-15",

@@ -174,6 +174,14 @@ export function parse(html, url) {
                     }
                 }
 
+                if (metaName === 'music:song') {
+                    const songUrl = resolveURL(content, url)
+                    if (songUrl) {
+                        ogMusic.songs ??= []
+                        ogMusic.songs.push({ url: songUrl })
+                    }
+                }
+
             }
 
             if (name === 'link' && attributes.rel) {

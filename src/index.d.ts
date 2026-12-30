@@ -135,6 +135,9 @@ export interface OpenGraphMusic {
 
     /** A song reference on a music.album object */
     songs?: OpenGraphMusicSongReference[],
+
+    /** Playlist or radio station creator profile URL */
+    creator?: string,
 }
 
 /** An album reference on a music.song object */

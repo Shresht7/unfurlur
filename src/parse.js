@@ -196,6 +196,11 @@ export function parse(html, url) {
                     if (track) { currentMusicSong.track = track }
                 }
 
+                if (metaName === 'music:creator' && !ogMusic.creator) {
+                    const creatorUrl = resolveURL(content, url)
+                    if (creatorUrl) { ogMusic.creator = creatorUrl }
+                }
+
             }
 
             if (name === 'link' && attributes.rel) {

@@ -573,4 +573,25 @@ describe('open graph protocol', () => {
         ])
     })
 
+    it('extracts playlist song and creator', () => {
+        const html = `
+            <meta property="og:type" content="music.playlist">
+            <meta property="music:song" content="/songs/one">
+            <meta property="music:song:track" content="1">
+            <meta property="music:creator" content="/people/one">
+            <meta property="music:creator" content="/people/two">
+        `
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.music).toStrictEqual({
+            songs: [{ url: 'https://example.com/songs/one', track: 1 }],
+            creator: 'https://example.com/people/one'
+        })
+    })
+
+    it('ignores an invalid music creator URL', () => {
+        const html = '<meta property="music:creator" content="https://[invalid">'
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.music).toBeUndefined()
+    })
+
 })

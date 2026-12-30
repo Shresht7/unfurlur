@@ -8,6 +8,7 @@
 /** @typedef {import('./index.js').OpenGraphVideo} OpenGraphVideo */
 /** @typedef {import('./index.js').OpenGraphMusic} OpenGraphMusic */
 /** @typedef {import('./index.js').OpenGraphMusicAlbum} OpenGraphMusicAlbum */
+/** @typedef {import('./index.js').OpenGraphMusicSongReference} OpenGraphMusicSongReference */
 
 import { Parser } from 'htmlparser2'
 import { parsePositiveInteger, resolveURL } from './helpers.js'
@@ -62,6 +63,9 @@ export function parse(html, url) {
     /** @type {OpenGraphMusicAlbum | undefined} */
     let currentMusicAlbum
 
+    /** @type {OpenGraphMusicSongReference | undefined} */
+    let currentMusicSong
+
     const parser = new Parser({
         onopentag(name, attributes) {
             if (name === 'title' && !titleCaptured) {
@@ -74,6 +78,7 @@ export function parse(html, url) {
 
                 if (!content) {
                     if (metaName === 'music:album') { currentMusicAlbum = undefined }
+                    if (metaName === 'music:song') { currentMusicSong = undefined }
                     return
                 }
 
@@ -176,10 +181,19 @@ export function parse(html, url) {
 
                 if (metaName === 'music:song') {
                     const songUrl = resolveURL(content, url)
-                    if (songUrl) {
+                    currentMusicSong = songUrl ? { url: songUrl } : undefined
+                    if (currentMusicSong) {
                         ogMusic.songs ??= []
-                        ogMusic.songs.push({ url: songUrl })
+                        ogMusic.songs.push(currentMusicSong)
                     }
+                }
+                if (metaName === 'music:song:disc' && currentMusicSong) {
+                    const disc = parsePositiveInteger(content)
+                    if (disc) { currentMusicSong.disc = disc }
+                }
+                if (metaName === 'music:song:track' && currentMusicSong) {
+                    const track = parsePositiveInteger(content)
+                    if (track) { currentMusicSong.track = track }
                 }
 
             }

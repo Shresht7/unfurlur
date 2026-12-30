@@ -552,4 +552,25 @@ describe('open graph protocol', () => {
         })
     })
 
+    it.each([
+        '<meta property="music:song" content="http://[invalid">',
+        '<meta property="music:song" content="">',
+        '<meta property="music:song">',
+    ])('associates disc and track with the correct song', (invalidSong) => {
+        const html = `
+            <meta property="music:song" content="/songs/one">
+            <meta property="music:song:disc" content="1">
+            <meta property="music:song:track" content="2">
+            ${invalidSong}
+            <meta property="music:song:track" content="9">
+            <meta property="music:song" content="/songs/two">
+            <meta property="music:song:track" content="3">
+        `
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.music?.songs).toStrictEqual([
+            { url: 'https://example.com/songs/one', disc: 1, track: 2 },
+            { url: "https://example.com/songs/two", track: 3 }
+        ])
+    })
+
 })

@@ -6,6 +6,8 @@
 /** @typedef {import('./index.js').OpenGraphImage} OpenGraphImage */
 /** @typedef {import('./index.js').OpenGraphAudio} OpenGraphAudio */
 /** @typedef {import('./index.js').OpenGraphVideo} OpenGraphVideo */
+/** @typedef {import('./index.js').OpenGraphMusicSong} OpenGraphMusicSong */
+/** @typedef {import('./index.js').OpenGraphMusicAlbum} OpenGraphMusicAlbum */
 
 import { Parser } from 'htmlparser2'
 import { parsePositiveInteger, resolveURL } from './helpers.js'
@@ -53,6 +55,11 @@ export function parse(html, url) {
 
     /** @type {string[]} */
     const localeAlternate = []
+
+    /** @type {OpenGraphMusicSong} */
+    const ogMusic = {}
+    /** @type {OpenGraphMusicAlbum | undefined} */
+    let currentMusicAlbum
 
     const parser = new Parser({
         onopentag(name, attributes) {
@@ -131,6 +138,37 @@ export function parse(html, url) {
                     localeAlternate.push(content)
                 }
 
+                if (metaName === 'music:duration') {
+                    const duration = parsePositiveInteger(content)
+                    if (duration) { ogMusic.duration = duration }
+                }
+                if (metaName === 'music:release_date' && !ogMusic.releaseDate) {
+                    ogMusic.releaseDate = content
+                }
+                if (metaName === 'music:album') {
+                    const albumUrl = resolveURL(content, url)
+                    if (albumUrl) {
+                        currentMusicAlbum = { url: albumUrl }
+                        ogMusic.albums ??= []
+                        ogMusic.albums.push(currentMusicAlbum)
+                    }
+                }
+                if (metaName === 'music:album:disc' && currentMusicAlbum) {
+                    const disc = parsePositiveInteger(content)
+                    if (disc) { currentMusicAlbum.disc = disc }
+                }
+                if (metaName === 'music:album:track' && currentMusicAlbum) {
+                    const track = parsePositiveInteger(content)
+                    if (track) { currentMusicAlbum.track = track }
+                }
+                if (metaName === 'music:musician') {
+                    const musicianUrl = resolveURL(content, url)
+                    if (musicianUrl) {
+                        ogMusic.musicians ??= []
+                        ogMusic.musicians.push(musicianUrl)
+                    }
+                }
+
             }
 
             if (name === 'link' && attributes.rel) {
@@ -190,6 +228,10 @@ export function parse(html, url) {
 
     if (localeAlternate.length > 0) {
         openGraph.localeAlternate = localeAlternate
+    }
+
+    if (Object.keys(ogMusic).length > 0) {
+        openGraph.music = ogMusic
     }
 
     return {

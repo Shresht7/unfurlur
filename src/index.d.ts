@@ -87,13 +87,16 @@ export interface OpenGraphData {
     video?: OpenGraphVideo,
 
     /** The word that appears before this object's title in a sentence. */
-    determiner?: 'a' | 'an' | 'the' | "" | "auto" = "",
+    determiner?: 'a' | 'an' | 'the' | "" | "auto",
 
     /** The locale these tags are marked up in. Of the format language_TERRITORY. Defaults to `en_US` */
     locale?: string,
 
     /** An array of other locales this page is available in */
-    localeAlternate?: string[]
+    localeAlternate?: string[],
+
+    /** Music metadata for a music.song object */
+    music?: OpenGraphMusicSong,
 }
 
 export interface OpenGraphImage {
@@ -115,6 +118,27 @@ export interface OpenGraphVideo {
     type?: string,
     width?: number,
     height?: number
+}
+
+export interface OpenGraphMusicSong {
+    /** Duration of the song in seconds */
+    duration?: number,
+
+    /** Release date of the song */
+    releaseDate?: string,
+
+    /** Albums that contain this song */
+    albums?: OpenGraphMusicAlbum[],
+
+    /** Musician profile URLs */
+    musicians?: string[]
+}
+
+/** An album reference on a music.song object */
+export interface OpenGraphMusicAlbum {
+    url: string,
+    disc?: number,
+    track?: number
 }
 
 export type OpenGraphType =

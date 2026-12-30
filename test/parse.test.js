@@ -445,4 +445,72 @@ describe('open graph protocol', () => {
         expect(result.og?.localeAlternate).toContain('fr_FR')
     })
 
+    it('extracts music.song metadata and resolves referenced URLs', () => {
+        const html = `
+            <meta property="music:duration" content="215">
+            <meta property="music:album" content="/albums/one">
+            <meta property="music:album:disc" content="2">
+            <meta property="music:album:track" content="4">
+            <meta property="music:album" content="https://music.example/albums/two">
+            <meta property="music:musician" content="/artists/one">
+            <meta property="music:release_date" content="2026-01-15">
+            <meta property="og:type" content="music.song">
+        `
+
+        const result = parse(html, 'https://example.com/songs/one')
+
+        expect(result.og?.music).toStrictEqual({
+            duration: 215,
+            albums: [
+                { url: 'https://example.com/albums/one', disc: 2, track: 4 },
+                { url: 'https://music.example/albums/two' },
+            ],
+            musicians: ['https://example.com/artists/one'],
+            releaseDate: '2026-01-15',
+        })
+    })
+
+    it('ignores invalid music durations and unresolved music URLs', () => {
+        const html = `
+            <meta property="og:type" content="music.song">
+            <meta property="music:duration" content="unknown">
+            <meta property="music:album" content="http://[invalid">
+            <meta property="music:musician" content="http://[invalid">
+        `
+
+        const result = parse(html, 'https://example.com')
+
+        expect(result.og?.music).toBe(undefined)
+    })
+
+    it('returns undefined for missing music metadata', () => {
+        const html = `<html></html>`
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.music).toBe(undefined)
+    })
+
+    it('should handle multiple albums', () => {
+        const html = `
+            <meta property="og:type" content="music.song">
+            <meta property="music:album" content="/albums/one">
+            <meta property="music:album" content="/albums/two">
+        `
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.music?.albums).toHaveLength(2)
+        expect(result.og?.music?.albums?.[0].url).toBe('https://example.com/albums/one')
+        expect(result.og?.music?.albums?.[1].url).toBe('https://example.com/albums/two')
+    })
+
+    it.each([
+        '',
+        '<meta property="og:type" content="website">',
+    ])('extracts music metadata regardless of og:type', (typeTag) => {
+        const html = `
+        ${typeTag}
+        <meta property="music:duration" content="215">
+        `
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.music?.duration).toBe(215)
+    })
+
 })

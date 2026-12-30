@@ -124,7 +124,7 @@ export interface OpenGraphMusic {
     /** Duration of the song in seconds */
     duration?: number,
 
-    /** Release date of the song */
+    /** Release date from music:release_date */
     releaseDate?: string,
 
     /** Albums that contain this song */
@@ -133,7 +133,7 @@ export interface OpenGraphMusic {
     /** Musician profile URLs */
     musicians?: string[],
 
-    /** A song reference on a music.album object */
+    /** Song references on a `music.album` or `music.playlist` object */
     songs?: OpenGraphMusicSongReference[],
 
     /** Playlist or radio station creator profile URL */
@@ -147,7 +147,7 @@ export interface OpenGraphMusicAlbum {
     track?: number
 }
 
-/** A song reference on a music.album object */
+/** A song reference on a music.album or music.playlist object */
 export interface OpenGraphMusicSongReference {
     url: string
     disc?: number

@@ -533,4 +533,23 @@ describe('open graph protocol', () => {
         ])
     })
 
+    it('extracts songs from a music.album', () => {
+        const html = `
+            <meta property="og:type" content="music.album">
+            <meta property="music:song" content="/songs/one">
+            <meta property="music:song" content="/songs/two">
+            <meta property="music:musician" content="/artists/one">
+            <meta property="music:release_date" content="2026-01-15">
+        `
+        const result = parse(html, "https://example.com/albums/one")
+        expect(result.og?.music).toStrictEqual({
+            songs: [
+                { url: "https://example.com/songs/one " },
+                { url: "https://example.com/songs/two " },
+            ],
+            musicians: ["https://example.com/artists/one"],
+            releaseDate: "2026-01-15",
+        })
+    })
+
 })

@@ -95,8 +95,8 @@ export interface OpenGraphData {
     /** An array of other locales this page is available in */
     localeAlternate?: string[],
 
-    /** Music metadata for a music.song object */
-    music?: OpenGraphMusicSong,
+    /** Music metadata */
+    music?: OpenGraphMusic,
 }
 
 export interface OpenGraphImage {
@@ -120,7 +120,7 @@ export interface OpenGraphVideo {
     height?: number
 }
 
-export interface OpenGraphMusicSong {
+export interface OpenGraphMusic {
     /** Duration of the song in seconds */
     duration?: number,
 
@@ -131,13 +131,23 @@ export interface OpenGraphMusicSong {
     albums?: OpenGraphMusicAlbum[],
 
     /** Musician profile URLs */
-    musicians?: string[]
+    musicians?: string[],
+
+    /** A song reference on a music.album object */
+    songs?: OpenGraphMusicSongReference[],
 }
 
 /** An album reference on a music.song object */
 export interface OpenGraphMusicAlbum {
     url: string,
     disc?: number,
+    track?: number
+}
+
+/** A song reference on a music.album object */
+export interface OpenGraphMusicSongReference {
+    url: string
+    disc?: number
     track?: number
 }
 

@@ -6,7 +6,7 @@
 /** @typedef {import('./index.js').OpenGraphImage} OpenGraphImage */
 /** @typedef {import('./index.js').OpenGraphAudio} OpenGraphAudio */
 /** @typedef {import('./index.js').OpenGraphVideo} OpenGraphVideo */
-/** @typedef {import('./index.js').OpenGraphMusicSong} OpenGraphMusicSong */
+/** @typedef {import('./index.js').OpenGraphMusic} OpenGraphMusic */
 /** @typedef {import('./index.js').OpenGraphMusicAlbum} OpenGraphMusicAlbum */
 
 import { Parser } from 'htmlparser2'
@@ -56,8 +56,9 @@ export function parse(html, url) {
     /** @type {string[]} */
     const localeAlternate = []
 
-    /** @type {OpenGraphMusicSong} */
+    /** @type {OpenGraphMusic} */
     const ogMusic = {}
+
     /** @type {OpenGraphMusicAlbum | undefined} */
     let currentMusicAlbum
 

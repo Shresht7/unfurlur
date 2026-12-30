@@ -70,7 +70,11 @@ export function parse(html, url) {
             if (name === 'meta') {
                 const metaName = (attributes.property ?? attributes.name)?.toLowerCase()
                 const content = attributes.content?.trim()
-                if (!content) { return }
+
+                if (!content) {
+                    if (metaName === 'music:album') { currentMusicAlbum = undefined }
+                    return
+                }
 
                 if (!metaDescription && metaName === 'description') { metaDescription = content }
                 if (!author && metaName === 'author') { author = content }
@@ -147,8 +151,8 @@ export function parse(html, url) {
                 }
                 if (metaName === 'music:album') {
                     const albumUrl = resolveURL(content, url)
-                    if (albumUrl) {
-                        currentMusicAlbum = { url: albumUrl }
+                    currentMusicAlbum = albumUrl ? { url: albumUrl } : undefined
+                    if (currentMusicAlbum) {
                         ogMusic.albums ??= []
                         ogMusic.albums.push(currentMusicAlbum)
                     }

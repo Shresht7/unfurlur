@@ -513,4 +513,24 @@ describe('open graph protocol', () => {
         expect(result.og?.music?.duration).toBe(215)
     })
 
+    it.each([
+        '<meta property="music:album" content="http://[invalid">',
+        '<meta property="music:album" content="">',
+        '<meta property="music:album">',
+    ])('does not attach track metadata to a previous invalid album', (invalidAlbum) => {
+        const html = `
+            <meta property="music:album" content="/albums/one">
+            <meta property="music:album:disc" content="1">
+            ${invalidAlbum}
+            <meta property="music:album:track" content="9">
+            <meta property="music:album" content="/albums/two">
+            <meta property="music:album:track" content="2">
+        `
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.music?.albums).toStrictEqual([
+            { url: 'https://example.com/albums/one', disc: 1 },
+            { url: 'https://example.com/albums/two', track: 2 },
+        ])
+    })
+
 })

@@ -850,4 +850,15 @@ describe('open graph protocol', () => {
             expiresAt: '2026-12-31T12:00:00Z',
         })
     })
+
+    it('extracts the first payment ID', () => {
+        const html = `
+        <meta property="payment:id" content="00123">
+        <meta property="payment:id" content="00456">
+    `
+
+        const result = parse(html, 'https://example.com')
+
+        expect(result.og?.payment).toStrictEqual({ id: '00123' })
+    })
 })

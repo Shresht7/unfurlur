@@ -122,6 +122,7 @@ export interface OpenGraphVideo {
     releaseDate?: string,
     actors?: OpenGraphVideoActor[],
     directors?: string[],
+    writers?: string[],
 }
 
 export interface OpenGraphMusic {

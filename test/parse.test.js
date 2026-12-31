@@ -652,4 +652,19 @@ describe('open graph protocol', () => {
         })
     })
 
+    it('extracts writer URLs without a video attachment', () => {
+        const html = `
+            <meta property="video:writer" content="/people/one">
+            <meta property="video:writer" content="https://other.example/people/two">
+            <meta property="video:writer" content="http://[invalid">
+        `
+        const result = parse(html, "https://example.com")
+        expect(result.og?.video).toStrictEqual({
+            writers: [
+                'https://example.com/people/one',
+                'https://other.example/people/two'
+            ]
+        })
+    })
+
 })

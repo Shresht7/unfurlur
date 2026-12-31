@@ -294,6 +294,9 @@ export function parse(html, url) {
                         ogBook.authors.push(authorUrl)
                     }
                 }
+                if (metaName === 'book:isbn' && !ogBook.isbn) {
+                    ogBook.isbn = content
+                }
 
             }
 

@@ -770,4 +770,15 @@ describe('open graph protocol', () => {
             ],
         })
     })
+
+    it('extracts the first book ISBN', () => {
+        const html = `
+        <meta property="book:isbn" content="978-0-123456-47-2">
+        <meta property="book:isbn" content="978-1-234567-89-7">
+        `
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.book).toStrictEqual({
+            isbn: '978-0-123456-47-2',
+        })
+    })
 })

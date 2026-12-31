@@ -300,6 +300,10 @@ export function parse(html, url) {
                 if (metaName === 'book:release_date' && !ogBook.releaseDate) {
                     ogBook.releaseDate = content
                 }
+                if (metaName === 'book:tag') {
+                    ogBook.tags ??= []
+                    ogBook.tags.push(content)
+                }
 
             }
 

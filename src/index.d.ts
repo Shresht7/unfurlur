@@ -194,6 +194,8 @@ export interface OpenGraphBook {
     isbn?: string,
     /** Release date from book:release_date */
     releaseDate?: string,
+    /** Tags for the book */
+    tags?: string[]
 }
 
 export type OpenGraphType =

@@ -790,4 +790,14 @@ describe('open graph protocol', () => {
         const result = parse(html, 'https://example.com')
         expect(result.og?.book).toStrictEqual({ releaseDate: '2026-01-15' })
     })
+
+    it('extracts book tags', () => {
+        const html = `
+        <meta property="book:tag" content="Fiction">
+        <meta property="book:tag" content="Adventure">
+        <meta property="book:tag" content="">
+    `
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.book).toStrictEqual({ tags: ['Fiction', 'Adventure'] })
+    })
 })

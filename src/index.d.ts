@@ -100,6 +100,9 @@ export interface OpenGraphData {
 
     /** Metadata for articles */
     article?: OpenGraphArticle,
+
+    /** Metadata for books */
+    book?: OpenGraphBook,
 }
 
 export interface OpenGraphImage {
@@ -182,6 +185,11 @@ export interface OpenGraphArticle {
     section?: string,
     /** Tags for the article */
     tags?: string[]
+}
+
+export interface OpenGraphBook {
+    /** Author profile URLs */
+    authors?: string[]
 }
 
 export type OpenGraphType =

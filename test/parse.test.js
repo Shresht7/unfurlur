@@ -753,4 +753,21 @@ describe('open graph protocol', () => {
 
         expect(result.og?.article).toStrictEqual({ tags: ['Software', 'Web'] })
     })
+
+    it('extracts book author URLs', () => {
+        const html = `
+        <meta property="book:author" content="/people/one">
+        <meta property="book:author" content="/people/two">
+        <meta property="book:author" content="http://[invalid">
+    `
+
+        const result = parse(html, 'https://example.com')
+
+        expect(result.og?.book).toStrictEqual({
+            authors: [
+                'https://example.com/people/one',
+                'https://example.com/people/two',
+            ],
+        })
+    })
 })

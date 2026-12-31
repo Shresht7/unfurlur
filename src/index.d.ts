@@ -191,7 +191,9 @@ export interface OpenGraphBook {
     /** Author profile URLs */
     authors?: string[],
     /** ISBN of the book */
-    isbn?: string
+    isbn?: string,
+    /** Release date from book:release_date */
+    releaseDate?: string,
 }
 
 export type OpenGraphType =

@@ -297,6 +297,9 @@ export function parse(html, url) {
                 if (metaName === 'book:isbn' && !ogBook.isbn) {
                     ogBook.isbn = content
                 }
+                if (metaName === 'book:release_date' && !ogBook.releaseDate) {
+                    ogBook.releaseDate = content
+                }
 
             }
 

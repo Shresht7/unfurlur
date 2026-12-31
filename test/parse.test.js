@@ -781,4 +781,13 @@ describe('open graph protocol', () => {
             isbn: '978-0-123456-47-2',
         })
     })
+
+    it('extracts the first book release date', () => {
+        const html = `
+        <meta property="book:release_date" content="2026-01-15">
+        <meta property="book:release_date" content="2026-02-01">
+    `
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.book).toStrictEqual({ releaseDate: '2026-01-15' })
+    })
 })

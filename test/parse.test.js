@@ -679,4 +679,16 @@ describe('open graph protocol', () => {
         })
     })
 
+    it('extracts an episode series URL', () => {
+        const html = `
+            <meta property="og:type" content="video.episode">
+            <meta property="video:series" content="/series/one">
+            <meta property="video:series" content="/shows/two">
+        `
+        const result = parse(html, "https://example.com")
+        expect(result.og?.video).toStrictEqual({
+            series: "https://example.com/series/one"
+        })
+    })
+
 })

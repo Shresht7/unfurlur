@@ -123,7 +123,8 @@ export interface OpenGraphVideo {
     actors?: OpenGraphVideoActor[],
     directors?: string[],
     writers?: string[],
-    tags?: string[]
+    tags?: string[],
+    series?: string,
 }
 
 export interface OpenGraphMusic {

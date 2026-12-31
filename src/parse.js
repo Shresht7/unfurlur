@@ -246,6 +246,13 @@ export function parse(html, url) {
                     ogVideo.tags.push(content)
                 }
 
+                if (metaName === 'video:series' && !ogVideo.series) {
+                    const seriesUrl = resolveURL(content, url)
+                    if (seriesUrl) {
+                        ogVideo.series = seriesUrl
+                    }
+                }
+
             }
 
             if (name === 'link' && attributes.rel) {
@@ -291,7 +298,7 @@ export function parse(html, url) {
         openGraph.audio = ogAudio
     }
 
-    if (ogVideo.url || ogVideo.duration !== undefined || ogVideo.releaseDate || ogVideo.actors?.length || ogVideo.directors?.length || ogVideo.writers?.length || ogVideo.tags?.length) {
+    if (ogVideo.url || ogVideo.duration !== undefined || ogVideo.releaseDate || ogVideo.actors?.length || ogVideo.directors?.length || ogVideo.writers?.length || ogVideo.tags?.length || ogVideo.series) {
         openGraph.video = ogVideo
     }
 

@@ -119,6 +119,7 @@ export interface OpenGraphVideo {
     width?: number,
     height?: number,
     duration?: number,
+    releaseDate?: string,
 }
 
 export interface OpenGraphMusic {

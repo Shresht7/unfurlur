@@ -204,6 +204,9 @@ export function parse(html, url) {
                 if (metaName === 'video:duration') {
                     ogVideo.duration = parsePositiveInteger(content)
                 }
+                if (metaName === 'video:release_date' && !ogVideo.releaseDate) {
+                    ogVideo.releaseDate = content
+                }
 
             }
 
@@ -250,7 +253,7 @@ export function parse(html, url) {
         openGraph.audio = ogAudio
     }
 
-    if (ogVideo.url || ogVideo.duration !== undefined) {
+    if (ogVideo.url || ogVideo.duration !== undefined || ogVideo.releaseDate) {
         openGraph.video = ogVideo
     }
 

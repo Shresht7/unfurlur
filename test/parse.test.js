@@ -607,4 +607,15 @@ describe('open graph protocol', () => {
         })
     })
 
+    it('extracts a video release date without an attachment', () => {
+        const html = `
+            <meta property="video:release_date" content="2026-01-15">
+            <meta property="video:release_date" content="2026-02-01">
+        `
+        const result = parse(html, "https://example.com")
+        expect(result.og?.video).toStrictEqual({
+            releaseDate: '2026-01-15'
+        })
+    })
+
 })

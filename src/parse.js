@@ -121,7 +121,7 @@ export function parse(html, url) {
                 if (metaName === 'og:site_name') { openGraph.siteName = content }
 
                 if (metaName === 'og:type') {
-                    openGraph.type = /** @type {OpenGraphType} */ (content)
+                    openGraph.type = content
                 }
 
                 if (metaName === 'og:image' || metaName === 'og:image:url') {

@@ -241,5 +241,4 @@ export type OpenGraphType =
     | "video.other"
     | "payment.link"
     | "profile"
-
-// ?? Arbitrary Open Graph types might exist
+    | (string & {}) // Support Arbitrary Types

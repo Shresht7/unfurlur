@@ -212,7 +212,8 @@ export interface OpenGraphProfile {
 }
 
 export interface OpenGraphPayment {
-    description?: string
+    description?: string,
+    currency?: string,
 }
 
 export type OpenGraphType =

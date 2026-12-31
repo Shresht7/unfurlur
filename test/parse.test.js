@@ -830,4 +830,13 @@ describe('open graph protocol', () => {
 
         expect(result.og?.payment).toStrictEqual({ description: 'Order 123' })
     })
+
+    it('extracts the first payment currency', () => {
+        const html = `
+        <meta property="payment:currency" content="USD">
+        <meta property="payment:currency" content="EUR">
+    `
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.payment).toStrictEqual({ currency: 'USD' })
+    })
 })

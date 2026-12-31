@@ -12,7 +12,7 @@ describe('fetchHTML', () => {
         expect(mockFetch).toHaveBeenCalledWith(new URL("http://example.com"))
         expect(result).toEqual({
             html: '<html><title>Test</title></html>',
-            url: new URL('http://example.com')
+            url: 'http://example.com/'
         })
     })
 
@@ -33,6 +33,6 @@ describe('fetchHTML', () => {
 
         const result = await fetchHTML(new URL('http://example.com'), { fetch: mockFetch })
 
-        expect(result).toEqual({ html: 'hello', url: new URL('https://example.com/final') })
+        expect(result).toEqual({ html: 'hello', url: 'https://example.com/final' })
     })
 })

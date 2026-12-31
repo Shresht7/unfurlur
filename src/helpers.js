@@ -15,7 +15,7 @@ export async function fetchHTML(url, options) {
 
     const html = await response.text()
     const resolvedUrl = response.url ? new URL(response.url) : url
-    return { html, url: resolvedUrl }
+    return { html, url: resolvedUrl.href }
 }
 
 /**
@@ -32,4 +32,14 @@ export function resolveURL(href, baseUrl) {
     } catch {
         return undefined
     }
+}
+
+/**
+ * Parse a string as positive integer value
+ * @param {string} value
+ * @returns number | undefined
+ */
+export function parsePositiveInteger(value) {
+    const parsed = Number.parseInt(value, 10)
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined
 }

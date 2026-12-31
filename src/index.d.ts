@@ -216,6 +216,7 @@ export interface OpenGraphPayment {
     description?: string,
     currency?: string,
     expiresAt?: string,
+    status?: "PENDING" | "PAID" | "FAILED" | "EXPIRED" | string
 }
 
 export type OpenGraphType =

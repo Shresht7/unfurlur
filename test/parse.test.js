@@ -861,4 +861,15 @@ describe('open graph protocol', () => {
 
         expect(result.og?.payment).toStrictEqual({ id: '00123' })
     })
+
+    it.each(['PENDING', 'CUSTOM'])('preserves payment status %s', (status) => {
+        const html = `
+        <meta property="payment:status" content="${status}">
+        <meta property="payment:status" content="PAID">
+    `
+
+        const result = parse(html, 'https://example.com')
+
+        expect(result.og?.payment).toStrictEqual({ status })
+    })
 })

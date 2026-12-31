@@ -337,6 +337,9 @@ export function parse(html, url) {
                 if (metaName === "payment:id" && !ogPayment.id) {
                     ogPayment.id = content
                 }
+                if (metaName === "payment:status" && !ogPayment.status) {
+                    ogPayment.status = content
+                }
 
             }
 
@@ -411,7 +414,7 @@ export function parse(html, url) {
         openGraph.profile = ogProfile
     }
 
-    if (ogPayment.description || ogPayment.currency || ogPayment.expiresAt || ogPayment.id) {
+    if (ogPayment.description || ogPayment.currency || ogPayment.expiresAt || ogPayment.id || ogPayment.status) {
         openGraph.payment = ogPayment
     }
 

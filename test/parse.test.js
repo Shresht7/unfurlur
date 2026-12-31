@@ -594,7 +594,7 @@ describe('open graph protocol', () => {
         expect(result.og?.music).toBeUndefined()
     })
 
-    it('extracts video.movie duration separately from the video attachment', () => {
+    it('extracts video.movie duration', () => {
         const html = `
             <meta property="og:type" content="video.movie">
             <meta property="og:video" content="/trailer.mp4">
@@ -607,7 +607,7 @@ describe('open graph protocol', () => {
         })
     })
 
-    it('extracts a video release date without an attachment', () => {
+    it('extracts a video release date', () => {
         const html = `
             <meta property="video:release_date" content="2026-01-15">
             <meta property="video:release_date" content="2026-02-01">
@@ -637,7 +637,7 @@ describe('open graph protocol', () => {
         ])
     })
 
-    it('extracts director URLs without a video attachment', () => {
+    it('extracts director URLs', () => {
         const html = `
             <meta property="video:director" content="/people/one">
             <meta property="video:director" content="https://other.example/people/two">
@@ -652,7 +652,7 @@ describe('open graph protocol', () => {
         })
     })
 
-    it('extracts writer URLs without a video attachment', () => {
+    it('extracts writer URLs', () => {
         const html = `
             <meta property="video:writer" content="/people/one">
             <meta property="video:writer" content="https://other.example/people/two">
@@ -667,7 +667,7 @@ describe('open graph protocol', () => {
         })
     })
 
-    it('extracts video tags without a video attachment', () => {
+    it('extracts video tags', () => {
         const html = `
             <meta property="video:tag" content="Action">
             <meta property="video:tag" content="Adventure">

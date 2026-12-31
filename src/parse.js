@@ -241,6 +241,11 @@ export function parse(html, url) {
                     }
                 }
 
+                if (metaName === 'video:tag') {
+                    ogVideo.tags ??= []
+                    ogVideo.tags.push(content)
+                }
+
             }
 
             if (name === 'link' && attributes.rel) {
@@ -286,7 +291,7 @@ export function parse(html, url) {
         openGraph.audio = ogAudio
     }
 
-    if (ogVideo.url || ogVideo.duration !== undefined || ogVideo.releaseDate || ogVideo.actors?.length || ogVideo.directors?.length || ogVideo.writers?.length) {
+    if (ogVideo.url || ogVideo.duration !== undefined || ogVideo.releaseDate || ogVideo.actors?.length || ogVideo.directors?.length || ogVideo.writers?.length || ogVideo.tags?.length) {
         openGraph.video = ogVideo
     }
 

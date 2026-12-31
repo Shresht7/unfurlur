@@ -667,4 +667,16 @@ describe('open graph protocol', () => {
         })
     })
 
+    it('extracts video tags without a video attachment', () => {
+        const html = `
+            <meta property="video:tag" content="Action">
+            <meta property="video:tag" content="Adventure">
+            <meta property="video:tag" content="">
+        `
+        const result = parse(html, "https://example.com")
+        expect(result.og?.video).toStrictEqual({
+            tags: ["Action", "Adventure"]
+        })
+    })
+
 })

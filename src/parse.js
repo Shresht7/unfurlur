@@ -260,6 +260,12 @@ export function parse(html, url) {
                 if (metaName === 'article:published_time' && !ogArticle.publishedTime) {
                     ogArticle.publishedTime = content
                 }
+                if (metaName === 'article:modified_time' && !ogArticle.modifiedTime) {
+                    ogArticle.modifiedTime = content
+                }
+                if (metaName === 'article:expiration_time' && !ogArticle.expirationTime) {
+                    ogArticle.expirationTime = content
+                }
 
             }
 
@@ -326,7 +332,7 @@ export function parse(html, url) {
         openGraph.music = ogMusic
     }
 
-    if (ogArticle.publishedTime) {
+    if (ogArticle.publishedTime || ogArticle.modifiedTime || ogArticle.expirationTime) {
         openGraph.article = ogArticle
     }
 

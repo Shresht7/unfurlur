@@ -702,4 +702,18 @@ describe('open graph protocol', () => {
         })
     })
 
+    it.each([
+        ['modified_time', 'modifiedTime'],
+        ['expiration_time', 'expirationTime']
+    ])('extracts article:%s without a publication time', (tag, field) => {
+        const html = `
+            <meta property="article:${tag}" content="2026-12-31T12:00:00Z">
+            <meta property="article:${tag}" content="2026-12-31T12:00:00Z">
+        `
+        const result = parse(html, "https://example.com")
+        expect(result.og?.article).toStrictEqual({
+            [field]: "2026-12-31T12:00:00Z"
+        })
+    })
+
 })

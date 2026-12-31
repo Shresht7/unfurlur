@@ -172,6 +172,10 @@ export interface OpenGraphVideoActor {
 export interface OpenGraphArticle {
     /** When the article was first published */
     publishedTime?: string
+    /** When the article was last changed */
+    modifiedTime?: string,
+    /** When the article expires */
+    expirationTime?: string,
 }
 
 export type OpenGraphType =

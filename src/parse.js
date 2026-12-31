@@ -49,7 +49,7 @@ export function parse(html, url) {
                 const content = attributes.content?.trim()
 
                 // forward to open-graph parser
-                openGraphParser.consume(metaName, content)
+                openGraphParser.processMetadata(metaName, content)
 
                 if (!content) { return }
 

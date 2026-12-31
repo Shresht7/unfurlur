@@ -70,10 +70,11 @@ export class OpenGraphParser {
     }
 
     /**
-     * @param {string | undefined} metaName
-     * @param {string | undefined} content
+     * Process a metadata field to extract Open Graph info
+     * @param {string | undefined} metaName The name of the metadata field
+     * @param {string | undefined} content The metadata field content
      */
-    consume(metaName, content) {
+    processMetadata(metaName, content) {
 
         if (!content) {
             if (metaName === 'og:image' || metaName === 'og:image:url') {

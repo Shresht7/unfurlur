@@ -872,4 +872,18 @@ describe('open graph protocol', () => {
 
         expect(result.og?.payment).toStrictEqual({ status })
     })
+
+    it('extracts the first valid payment success URL', () => {
+        const html = `
+        <meta property="payment:success_url" content="http://[invalid">
+        <meta property="payment:success_url" content="/success">
+        <meta property="payment:success_url" content="/other">
+    `
+
+        const result = parse(html, 'https://example.com')
+
+        expect(result.og?.payment).toStrictEqual({
+            successUrl: 'https://example.com/success',
+        })
+    })
 })

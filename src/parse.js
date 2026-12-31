@@ -340,6 +340,10 @@ export function parse(html, url) {
                 if (metaName === "payment:status" && !ogPayment.status) {
                     ogPayment.status = content
                 }
+                if (metaName === 'payment:success_url' && !ogPayment.successUrl) {
+                    const successUrl = resolveURL(content, url)
+                    if (successUrl) { ogPayment.successUrl = successUrl }
+                }
 
             }
 
@@ -414,7 +418,7 @@ export function parse(html, url) {
         openGraph.profile = ogProfile
     }
 
-    if (ogPayment.description || ogPayment.currency || ogPayment.expiresAt || ogPayment.id || ogPayment.status) {
+    if (ogPayment.description || ogPayment.currency || ogPayment.expiresAt || ogPayment.id || ogPayment.status || ogPayment.successUrl) {
         openGraph.payment = ogPayment
     }
 

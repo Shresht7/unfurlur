@@ -148,7 +148,7 @@ export function parse(html, url) {
                     currentImage.alt = content
                 }
 
-                if (metaName === 'og:audio') {
+                if (metaName === 'og:audio' || metaName === 'og:audio:url') {
                     ogAudio.url = resolveURL(content, url)
                 }
                 if (metaName === 'og:audio:secure_url') {
@@ -158,7 +158,7 @@ export function parse(html, url) {
                     ogAudio.type = content
                 }
 
-                if (metaName === 'og:video') {
+                if (metaName === 'og:video' || metaName === 'og:video:url') {
                     ogVideo.url = resolveURL(content, url)
                 }
                 if (metaName === 'og:video:secure_url') {

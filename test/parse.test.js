@@ -434,6 +434,12 @@ describe('open graph protocol', () => {
         expect(result.og?.audio?.url).toBe('http://example.com/audio.mp3')
     })
 
+    it('extracts og:audio:url', () => {
+        const html = `<meta property="og:audio:url" content="audio.mp3">`
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.audio?.url).toBe('https://example.com/audio.mp3')
+    })
+
     it('extracts og:audio secure_url and type', () => {
         const html = `
             <meta property="og:audio" content="audio.mp3">
@@ -450,6 +456,12 @@ describe('open graph protocol', () => {
         const html = `<meta property="og:video" content="video.mp4">`
         const result = parse(html, "http://example.com")
         expect(result.og?.video?.url).toBe('http://example.com/video.mp4')
+    })
+
+    it('extracts og:video:url', () => {
+        const html = `<meta property="og:video:url" content="video.mp4">`
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.video?.url).toBe('https://example.com/video.mp4')
     })
 
     it('extracts og:video with other metadata', () => {

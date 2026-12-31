@@ -274,6 +274,14 @@ export function parse(html, url) {
                     }
                 }
 
+                if (metaName === 'article:section' && !ogArticle.section) {
+                    ogArticle.section = content
+                }
+                if (metaName === 'article:tag') {
+                    ogArticle.tags ??= []
+                    ogArticle.tags.push(content)
+                }
+
             }
 
             if (name === 'link' && attributes.rel) {
@@ -339,7 +347,7 @@ export function parse(html, url) {
         openGraph.music = ogMusic
     }
 
-    if (ogArticle.publishedTime || ogArticle.modifiedTime || ogArticle.expirationTime || ogArticle.authors?.length) {
+    if (ogArticle.publishedTime || ogArticle.modifiedTime || ogArticle.expirationTime || ogArticle.authors?.length || ogArticle.section || ogArticle.tags?.length) {
         openGraph.article = ogArticle
     }
 

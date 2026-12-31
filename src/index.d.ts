@@ -178,6 +178,10 @@ export interface OpenGraphArticle {
     expirationTime?: string,
     /** Author profile URLs */
     authors?: string[],
+    /** High-level seciton name */
+    section?: string,
+    /** Tags for the article */
+    tags?: string[]
 }
 
 export type OpenGraphType =

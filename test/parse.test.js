@@ -731,4 +731,26 @@ describe('open graph protocol', () => {
         })
     })
 
+    it('extracts the first article section', () => {
+        const html = `
+        <meta property="article:section" content="Technology">
+        <meta property="article:section" content="Science">
+    `
+
+        const result = parse(html, 'https://example.com')
+
+        expect(result.og?.article).toStrictEqual({ section: 'Technology' })
+    })
+
+    it('extracts article tags', () => {
+        const html = `
+        <meta property="article:tag" content="Software">
+        <meta property="article:tag" content="Web">
+        <meta property="article:tag" content="">
+    `
+
+        const result = parse(html, 'https://example.com')
+
+        expect(result.og?.article).toStrictEqual({ tags: ['Software', 'Web'] })
+    })
 })

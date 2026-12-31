@@ -607,6 +607,19 @@ describe('open graph protocol', () => {
         })
     })
 
+    it.each([
+        ['120', '240', 120],
+        ['120', 'invalid', 120],
+        ['invalid', '240', 240],
+    ])('uses the first accepted video duration: %s, %s', (first, second, expected) => {
+        const html = `
+            <meta property="video:duration" content="${first}">
+            <meta property="video:duration" content="${second}">
+        `
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.video?.duration).toBe(expected)
+    })
+
     it('extracts a video release date', () => {
         const html = `
             <meta property="video:release_date" content="2026-01-15">

@@ -223,8 +223,9 @@ export function parse(html, url) {
                     if (creatorUrl) { ogMusic.creator = creatorUrl }
                 }
 
-                if (metaName === 'video:duration') {
-                    ogVideo.duration = parsePositiveInteger(content)
+                if (metaName === 'video:duration' && !ogVideo.duration) {
+                    const duration = parsePositiveInteger(content)
+                    if (duration) { ogVideo.duration = duration }
                 }
                 if (metaName === 'video:release_date' && !ogVideo.releaseDate) {
                     ogVideo.releaseDate = content

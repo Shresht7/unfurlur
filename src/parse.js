@@ -12,6 +12,7 @@
 /** @typedef {import('./index.js').OpenGraphVideoActor} OpenGraphVideoActor */
 /** @typedef {import('./index.js').OpenGraphArticle} OpenGraphArticle */
 /** @typedef {import('./index.js').OpenGraphBook} OpenGraphBook */
+/** @typedef {import('./index.js').OpenGraphProfile} OpenGraphProfile */
 
 
 
@@ -70,6 +71,9 @@ export function parse(html, url) {
 
     /** @type {OpenGraphBook} */
     const ogBook = {}
+
+    /** @type {OpenGraphProfile} */
+    const ogProfile = {}
 
     /** @type {OpenGraphMusicAlbum | undefined} */
     let currentMusicAlbum
@@ -305,6 +309,19 @@ export function parse(html, url) {
                     ogBook.tags.push(content)
                 }
 
+                if (metaName === "profile:first_name" && !ogProfile.firstName) {
+                    ogProfile.firstName = content
+                }
+                if (metaName === "profile:last_name" && !ogProfile.lastName) {
+                    ogProfile.lastName = content
+                }
+                if (metaName === "profile:username" && !ogProfile.username) {
+                    ogProfile.username = content
+                }
+                if (metaName === "profile:gender" && !ogProfile.gender) {
+                    ogProfile.gender = content
+                }
+
             }
 
             if (name === 'link' && attributes.rel) {
@@ -372,6 +389,10 @@ export function parse(html, url) {
 
     if (Object.keys(ogBook).length > 0) {
         openGraph.book = ogBook
+    }
+
+    if (Object.keys(ogProfile).length > 0) {
+        openGraph.profile = ogProfile
     }
 
     if (ogArticle.publishedTime || ogArticle.modifiedTime || ogArticle.expirationTime || ogArticle.authors?.length || ogArticle.section || ogArticle.tags?.length) {

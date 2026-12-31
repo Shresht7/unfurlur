@@ -103,6 +103,9 @@ export interface OpenGraphData {
 
     /** Metadata for books */
     book?: OpenGraphBook,
+
+    /** Metadata for profile:* tags */
+    profile?: OpenGraphProfile,
 }
 
 export interface OpenGraphImage {
@@ -196,6 +199,13 @@ export interface OpenGraphBook {
     releaseDate?: string,
     /** Tags for the book */
     tags?: string[]
+}
+
+export interface OpenGraphProfile {
+    firstName?: string,
+    lastName?: string,
+    username?: string,
+    gender?: string,
 }
 
 export type OpenGraphType =

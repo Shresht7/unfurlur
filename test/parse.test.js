@@ -800,4 +800,23 @@ describe('open graph protocol', () => {
         const result = parse(html, 'https://example.com')
         expect(result.og?.book).toStrictEqual({ tags: ['Fiction', 'Adventure'] })
     })
+
+    it('extracts profile names', () => {
+        const html = `
+        <meta property="profile:first_name" content="Ada">
+        <meta property="profile:first_name" content="Grace">
+        <meta property="profile:last_name" content="Lovelace">
+        <meta property="profile:username" content="ada">
+        <meta property="profile:gender" content="female">
+    `
+
+        const result = parse(html, 'https://example.com')
+
+        expect(result.og?.profile).toStrictEqual({
+            firstName: 'Ada',
+            lastName: 'Lovelace',
+            username: 'ada',
+            gender: 'female'
+        })
+    })
 })

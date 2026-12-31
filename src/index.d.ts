@@ -117,7 +117,8 @@ export interface OpenGraphVideo {
     secureUrl?: string,
     type?: string,
     width?: number,
-    height?: number
+    height?: number,
+    duration?: number,
 }
 
 export interface OpenGraphMusic {

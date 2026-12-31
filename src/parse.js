@@ -201,6 +201,10 @@ export function parse(html, url) {
                     if (creatorUrl) { ogMusic.creator = creatorUrl }
                 }
 
+                if (metaName === 'video:duration') {
+                    ogVideo.duration = parsePositiveInteger(content)
+                }
+
             }
 
             if (name === 'link' && attributes.rel) {
@@ -246,7 +250,7 @@ export function parse(html, url) {
         openGraph.audio = ogAudio
     }
 
-    if (ogVideo.url) {
+    if (ogVideo.url || ogVideo.duration !== undefined) {
         openGraph.video = ogVideo
     }
 

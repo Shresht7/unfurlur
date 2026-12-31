@@ -594,4 +594,17 @@ describe('open graph protocol', () => {
         expect(result.og?.music).toBeUndefined()
     })
 
+    it('extracts video.movie duration separately from the video attachment', () => {
+        const html = `
+            <meta property="og:type" content="video.movie">
+            <meta property="og:video" content="/trailer.mp4">
+            <meta property="video:duration" content="7200">
+        `
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.video).toStrictEqual({
+            url: 'https://example.com/trailer.mp4',
+            duration: 7200
+        })
+    })
+
 })

@@ -839,4 +839,15 @@ describe('open graph protocol', () => {
         const result = parse(html, 'https://example.com')
         expect(result.og?.payment).toStrictEqual({ currency: 'USD' })
     })
+
+    it('extracts the first payment expiration time', () => {
+        const html = `
+        <meta property="payment:expires_at" content="2026-12-31T12:00:00Z">
+        <meta property="payment:expires_at" content="2027-01-01T12:00:00Z">
+    `
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.payment).toStrictEqual({
+            expiresAt: '2026-12-31T12:00:00Z',
+        })
+    })
 })

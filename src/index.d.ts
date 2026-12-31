@@ -214,6 +214,7 @@ export interface OpenGraphProfile {
 export interface OpenGraphPayment {
     description?: string,
     currency?: string,
+    expiresAt?: string,
 }
 
 export type OpenGraphType =

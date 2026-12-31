@@ -266,6 +266,13 @@ export function parse(html, url) {
                 if (metaName === 'article:expiration_time' && !ogArticle.expirationTime) {
                     ogArticle.expirationTime = content
                 }
+                if (metaName === 'article:author') {
+                    const authorUrl = resolveURL(content, url)
+                    if (authorUrl) {
+                        ogArticle.authors ??= []
+                        ogArticle.authors.push(authorUrl)
+                    }
+                }
 
             }
 
@@ -332,7 +339,7 @@ export function parse(html, url) {
         openGraph.music = ogMusic
     }
 
-    if (ogArticle.publishedTime || ogArticle.modifiedTime || ogArticle.expirationTime) {
+    if (ogArticle.publishedTime || ogArticle.modifiedTime || ogArticle.expirationTime || ogArticle.authors?.length) {
         openGraph.article = ogArticle
     }
 

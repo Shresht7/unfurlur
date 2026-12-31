@@ -176,6 +176,8 @@ export interface OpenGraphArticle {
     modifiedTime?: string,
     /** When the article expires */
     expirationTime?: string,
+    /** Author profile URLs */
+    authors?: string[],
 }
 
 export type OpenGraphType =

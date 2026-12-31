@@ -97,6 +97,9 @@ export interface OpenGraphData {
 
     /** Music metadata */
     music?: OpenGraphMusic,
+
+    /** Metadata for articles */
+    article?: OpenGraphArticle,
 }
 
 export interface OpenGraphImage {
@@ -164,6 +167,11 @@ export interface OpenGraphMusicSongReference {
 export interface OpenGraphVideoActor {
     url: string,
     role?: string
+}
+
+export interface OpenGraphArticle {
+    /** When the article was first published */
+    publishedTime?: string
 }
 
 export type OpenGraphType =

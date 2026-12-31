@@ -691,4 +691,15 @@ describe('open graph protocol', () => {
         })
     })
 
+    it('extracts an article publication time', () => {
+        const html = `
+            <meta property="article:published_time" content="2026-01-15T10:00:00Z">
+            <meta property="article:published_time" content="2026-01-16T10:00:00Z">
+        `
+        const result = parse(html, "https://example.com")
+        expect(result.og?.article).toStrictEqual({
+            publishedTime: "2026-01-15T10:00:00Z"
+        })
+    })
+
 })

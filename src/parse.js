@@ -10,6 +10,7 @@
 /** @typedef {import('./index.js').OpenGraphMusicAlbum} OpenGraphMusicAlbum */
 /** @typedef {import('./index.js').OpenGraphMusicSongReference} OpenGraphMusicSongReference */
 /** @typedef {import('./index.js').OpenGraphVideoActor} OpenGraphVideoActor */
+/** @typedef {import('./index.js').OpenGraphArticle} OpenGraphArticle */
 
 
 import { Parser } from 'htmlparser2'
@@ -61,6 +62,9 @@ export function parse(html, url) {
 
     /** @type {OpenGraphMusic} */
     const ogMusic = {}
+
+    /** @type {OpenGraphArticle} */
+    const ogArticle = {}
 
     /** @type {OpenGraphMusicAlbum | undefined} */
     let currentMusicAlbum
@@ -253,6 +257,10 @@ export function parse(html, url) {
                     }
                 }
 
+                if (metaName === 'article:published_time' && !ogArticle.publishedTime) {
+                    ogArticle.publishedTime = content
+                }
+
             }
 
             if (name === 'link' && attributes.rel) {
@@ -316,6 +324,10 @@ export function parse(html, url) {
 
     if (Object.keys(ogMusic).length > 0) {
         openGraph.music = ogMusic
+    }
+
+    if (ogArticle.publishedTime) {
+        openGraph.article = ogArticle
     }
 
     return {

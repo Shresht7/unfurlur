@@ -483,6 +483,19 @@ describe('open graph protocol', () => {
         expect(result.og?.music).toBe(undefined)
     })
 
+    it.each([
+        ['120', '240', 120],
+        ['120', 'invalid', 120],
+        ['invalid', '240', 240],
+    ])('uses the first accepted music duration: %s, %s', (first, second, expected) => {
+        const html = `
+            <meta property="music:duration" content="${first}">
+            <meta property="music:duration" content="${second}">
+        `
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.music?.duration).toBe(expected)
+    })
+
     it('returns undefined for missing music metadata', () => {
         const html = `<html></html>`
         const result = parse(html, 'https://example.com')

@@ -170,7 +170,7 @@ export function parse(html, url) {
                     localeAlternate.push(content)
                 }
 
-                if (metaName === 'music:duration') {
+                if (metaName === 'music:duration' && !ogMusic.duration) {
                     const duration = parsePositiveInteger(content)
                     if (duration) { ogMusic.duration = duration }
                 }

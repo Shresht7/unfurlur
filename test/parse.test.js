@@ -819,4 +819,15 @@ describe('open graph protocol', () => {
             gender: 'female'
         })
     })
+
+    it('extracts the first payment description', () => {
+        const html = `
+        <meta property="payment:description" content="Order 123">
+        <meta property="payment:description" content="Other order">
+    `
+
+        const result = parse(html, 'https://example.com')
+
+        expect(result.og?.payment).toStrictEqual({ description: 'Order 123' })
+    })
 })

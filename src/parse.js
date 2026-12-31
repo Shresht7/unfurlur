@@ -13,7 +13,7 @@
 /** @typedef {import('./index.js').OpenGraphArticle} OpenGraphArticle */
 /** @typedef {import('./index.js').OpenGraphBook} OpenGraphBook */
 /** @typedef {import('./index.js').OpenGraphProfile} OpenGraphProfile */
-
+/** @typedef {import('./index.js').OpenGraphPayment} OpenGraphPayment */
 
 
 import { Parser } from 'htmlparser2'
@@ -74,6 +74,9 @@ export function parse(html, url) {
 
     /** @type {OpenGraphProfile} */
     const ogProfile = {}
+
+    /** @type {OpenGraphPayment} */
+    const ogPayment = {}
 
     /** @type {OpenGraphMusicAlbum | undefined} */
     let currentMusicAlbum
@@ -322,6 +325,10 @@ export function parse(html, url) {
                     ogProfile.gender = content
                 }
 
+                if (metaName === "payment:description" && !ogPayment.description) {
+                    ogPayment.description = content
+                }
+
             }
 
             if (name === 'link' && attributes.rel) {
@@ -393,6 +400,10 @@ export function parse(html, url) {
 
     if (Object.keys(ogProfile).length > 0) {
         openGraph.profile = ogProfile
+    }
+
+    if (ogPayment.description) {
+        openGraph.payment = ogPayment
     }
 
     if (ogArticle.publishedTime || ogArticle.modifiedTime || ogArticle.expirationTime || ogArticle.authors?.length || ogArticle.section || ogArticle.tags?.length) {

@@ -106,6 +106,9 @@ export interface OpenGraphData {
 
     /** Metadata for profile:* tags */
     profile?: OpenGraphProfile,
+
+    /** Metadata for payment:* tags */
+    payment?: OpenGraphPayment,
 }
 
 export interface OpenGraphImage {
@@ -206,6 +209,10 @@ export interface OpenGraphProfile {
     lastName?: string,
     username?: string,
     gender?: string,
+}
+
+export interface OpenGraphPayment {
+    description?: string
 }
 
 export type OpenGraphType =

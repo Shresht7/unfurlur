@@ -637,4 +637,19 @@ describe('open graph protocol', () => {
         ])
     })
 
+    it('extracts director URLs without a video attachment', () => {
+        const html = `
+            <meta property="video:director" content="/people/one">
+            <meta property="video:director" content="https://other.example/people/two">
+            <meta property="video:director" content="http://[invalid">
+        `
+        const result = parse(html, "https://example.com")
+        expect(result.og?.video).toStrictEqual({
+            directors: [
+                'https://example.com/people/one',
+                'https://other.example/people/two',
+            ]
+        })
+    })
+
 })

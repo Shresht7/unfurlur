@@ -225,6 +225,14 @@ export function parse(html, url) {
                     currentVideoActor.role = content
                 }
 
+                if (metaName === 'video:director') {
+                    const directorUrl = resolveURL(content, url)
+                    if (directorUrl) {
+                        ogVideo.directors ??= []
+                        ogVideo.directors.push(directorUrl)
+                    }
+                }
+
             }
 
             if (name === 'link' && attributes.rel) {
@@ -270,7 +278,7 @@ export function parse(html, url) {
         openGraph.audio = ogAudio
     }
 
-    if (ogVideo.url || ogVideo.duration !== undefined || ogVideo.releaseDate || ogVideo.actors?.length) {
+    if (ogVideo.url || ogVideo.duration !== undefined || ogVideo.releaseDate || ogVideo.actors?.length || ogVideo.directors?.length) {
         openGraph.video = ogVideo
     }
 

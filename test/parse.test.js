@@ -886,4 +886,13 @@ describe('open graph protocol', () => {
             successUrl: 'https://example.com/success',
         })
     })
+
+    it('preserves the first payment amount as text', () => {
+        const html = `
+            <meta property="payment:amount" content="19.90">
+            <meta property="payment:amount" content="20.00">
+        `
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.payment).toStrictEqual({ amount: '19.90' })
+    })
 })

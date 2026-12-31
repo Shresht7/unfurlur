@@ -113,6 +113,10 @@ export interface OpenGraphData {
 
 export interface OpenGraphImage {
     url: string,
+    /** Alternate image URL for HTTPS */
+    secureUrl?: string,
+    /** Image MIME type */
+    type?: string,
     width?: number,
     height?: number,
     alt?: string

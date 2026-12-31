@@ -366,6 +366,50 @@ describe('open graph protocol', () => {
         expect(result.og?.images?.[1].width).toBe(undefined)
     })
 
+    it('associates secure URLs and MIME types with their image', () => {
+        const html = `
+            <meta property="og:image:secure_url" content="/orphan.png">
+            <meta property="og:image:type" content="image/orphan">
+            <meta property="og:image" content="/one.png">
+            <meta property="og:image:secure_url" content="/secure/one.png">
+            <meta property="og:image:type" content="image/png">
+            <meta property="og:image:url" content="/two.jpg">
+            <meta property="og:image:secure_url" content="https://cdn.example/two.jpg">
+            <meta property="og:image:type" content="image/jpeg">
+        `
+
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.images).toStrictEqual([
+            { url: 'https://example.com/one.png', secureUrl: 'https://example.com/secure/one.png', type: 'image/png' },
+            { url: 'https://example.com/two.jpg', secureUrl: 'https://cdn.example/two.jpg', type: 'image/jpeg' },
+        ])
+        expect(result.image).toStrictEqual(result.og?.images?.[0])
+    })
+
+    it.each([
+        '<meta property="og:image" content="http://[invalid">',
+        '<meta property="og:image" content="">',
+        '<meta property="og:image:url">',
+    ])('does not attach properties of an invalid image to the previous image', (invalidImage) => {
+        const html = `
+            <meta property="og:image" content="/one.png">
+            ${invalidImage}
+            <meta property="og:image:secure_url" content="/wrong.png">
+            <meta property="og:image:type" content="image/wrong">
+            <meta property="og:image:width" content="100">
+            <meta property="og:image:alt" content="Wrong image">
+            <meta property="og:image" content="/two.png">
+            <meta property="og:image:secure_url" content="http://[invalid">
+            <meta property="og:image:type" content="image/png">
+        `
+
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.images).toStrictEqual([
+            { url: 'https://example.com/one.png' },
+            { url: 'https://example.com/two.png', type: 'image/png' },
+        ])
+    })
+
     it("ignores invalid og:image dimensions", () => {
         const html = `
           <meta property="og:image" content="https://example.com/1.png" />

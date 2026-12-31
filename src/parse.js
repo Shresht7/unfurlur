@@ -54,6 +54,9 @@ export function parse(html, url) {
     /** @type {OpenGraphImage[]} */
     const ogImages = []
 
+    /** @type {OpenGraphImage | undefined} */
+    let currentImage
+
     /** @type {OpenGraphAudio} */
     const ogAudio = {}
 
@@ -98,6 +101,7 @@ export function parse(html, url) {
                 const content = attributes.content?.trim()
 
                 if (!content) {
+                    if (metaName === 'og:image' || metaName === 'og:image:url') { currentImage = undefined }
                     if (metaName === 'music:album') { currentMusicAlbum = undefined }
                     if (metaName === 'music:song') { currentMusicSong = undefined }
                     if (metaName === 'video:actor') { currentVideoActor = undefined }
@@ -122,18 +126,26 @@ export function parse(html, url) {
 
                 if (metaName === 'og:image' || metaName === 'og:image:url') {
                     const imgUrl = resolveURL(content, url)
-                    if (imgUrl) { ogImages.push({ url: imgUrl }) }
+                    currentImage = imgUrl ? { url: imgUrl } : undefined
+                    if (currentImage) { ogImages.push(currentImage) }
                 }
-                if (metaName === 'og:image:width' && ogImages.length > 0) {
+                if (metaName === 'og:image:secure_url' && currentImage) {
+                    const secureUrl = resolveURL(content, url)
+                    if (secureUrl) { currentImage.secureUrl = secureUrl }
+                }
+                if (metaName === 'og:image:type' && currentImage) {
+                    currentImage.type = content
+                }
+                if (metaName === 'og:image:width' && currentImage) {
                     const width = parsePositiveInteger(content)
-                    if (width) { ogImages[ogImages.length - 1].width = width }
+                    if (width) { currentImage.width = width }
                 }
-                if (metaName === 'og:image:height' && ogImages.length > 0) {
+                if (metaName === 'og:image:height' && currentImage) {
                     const height = parsePositiveInteger(content)
-                    if (height) { ogImages[ogImages.length - 1].height = height }
+                    if (height) { currentImage.height = height }
                 }
-                if (metaName === 'og:image:alt' && ogImages.length > 0) {
-                    ogImages[ogImages.length - 1].alt = content
+                if (metaName === 'og:image:alt' && currentImage) {
+                    currentImage.alt = content
                 }
 
                 if (metaName === 'og:audio') {

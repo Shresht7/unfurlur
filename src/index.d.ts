@@ -120,6 +120,7 @@ export interface OpenGraphVideo {
     height?: number,
     duration?: number,
     releaseDate?: string,
+    actors?: OpenGraphVideoActor[],
 }
 
 export interface OpenGraphMusic {
@@ -154,6 +155,11 @@ export interface OpenGraphMusicSongReference {
     url: string
     disc?: number
     track?: number
+}
+
+export interface OpenGraphVideoActor {
+    url: string,
+    role?: string
 }
 
 export type OpenGraphType =

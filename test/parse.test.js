@@ -618,4 +618,23 @@ describe('open graph protocol', () => {
         })
     })
 
+    it.each([
+        '<meta property="video:actor" content="http://[invalid">',
+        '<meta property="video:actor" content="">',
+    ])('associates roles with correct actor', (invalidActor) => {
+        const html = `
+            <meta property="video:actor" content="/people/one">
+            <meta property="video:actor:role" content="Protagonist">
+            ${invalidActor}
+            <meta property="video:actor:role" content="Wrong role">
+            <meta property="video:actor" content="/people/two">
+            <meta property="video:actor:role" content="Antagonist">
+        `
+        const result = parse(html, "https://example.com")
+        expect(result.og?.video?.actors).toStrictEqual([
+            { url: "https://example.com/people/one", role: "Protagonist" },
+            { url: "https://example.com/people/two", role: "Antagonist" },
+        ])
+    })
+
 })

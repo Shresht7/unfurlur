@@ -9,6 +9,8 @@
 /** @typedef {import('./index.js').OpenGraphMusic} OpenGraphMusic */
 /** @typedef {import('./index.js').OpenGraphMusicAlbum} OpenGraphMusicAlbum */
 /** @typedef {import('./index.js').OpenGraphMusicSongReference} OpenGraphMusicSongReference */
+/** @typedef {import('./index.js').OpenGraphVideoActor} OpenGraphVideoActor */
+
 
 import { Parser } from 'htmlparser2'
 import { parsePositiveInteger, resolveURL } from './helpers.js'
@@ -66,6 +68,9 @@ export function parse(html, url) {
     /** @type {OpenGraphMusicSongReference | undefined} */
     let currentMusicSong
 
+    /** @type {OpenGraphVideoActor | undefined} */
+    let currentVideoActor
+
     const parser = new Parser({
         onopentag(name, attributes) {
             if (name === 'title' && !titleCaptured) {
@@ -79,6 +84,7 @@ export function parse(html, url) {
                 if (!content) {
                     if (metaName === 'music:album') { currentMusicAlbum = undefined }
                     if (metaName === 'music:song') { currentMusicSong = undefined }
+                    if (metaName === 'video:actor') { currentVideoActor = undefined }
                     return
                 }
 
@@ -207,6 +213,17 @@ export function parse(html, url) {
                 if (metaName === 'video:release_date' && !ogVideo.releaseDate) {
                     ogVideo.releaseDate = content
                 }
+                if (metaName === 'video:actor') {
+                    const actorUrl = resolveURL(content, url)
+                    currentVideoActor = actorUrl ? { url: actorUrl } : undefined
+                    if (currentVideoActor) {
+                        ogVideo.actors ??= []
+                        ogVideo.actors.push(currentVideoActor)
+                    }
+                }
+                if (metaName === 'video:actor:role' && currentVideoActor && !currentVideoActor.role) {
+                    currentVideoActor.role = content
+                }
 
             }
 
@@ -253,7 +270,7 @@ export function parse(html, url) {
         openGraph.audio = ogAudio
     }
 
-    if (ogVideo.url || ogVideo.duration !== undefined || ogVideo.releaseDate) {
+    if (ogVideo.url || ogVideo.duration !== undefined || ogVideo.releaseDate || ogVideo.actors?.length) {
         openGraph.video = ogVideo
     }
 

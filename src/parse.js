@@ -108,10 +108,13 @@ export function parse(html, url) {
                 if (!author && metaName === 'author') { author = content }
                 if (!themeColor && metaName === 'theme-color') { themeColor = content }
 
-                if (!openGraph.title && metaName === 'og:title') { openGraph.title = content }
-                if (!openGraph.description && metaName === 'og:description') { openGraph.description = content }
-                if (!openGraph.url && metaName === 'og:url') { openGraph.url = resolveURL(content, url) }
-                if (!openGraph.siteName && metaName === 'og:site_name') { openGraph.siteName = content }
+                if (metaName === 'og:title') { openGraph.title = content }
+                if (metaName === 'og:description') { openGraph.description = content }
+                if (metaName === 'og:url') {
+                    const ogUrl = resolveURL(content, url)
+                    if (ogUrl) { openGraph.url = ogUrl }
+                }
+                if (metaName === 'og:site_name') { openGraph.siteName = content }
 
                 if (metaName === 'og:type') {
                     openGraph.type = /** @type {OpenGraphType} */ (content)
@@ -170,11 +173,11 @@ export function parse(html, url) {
                     localeAlternate.push(content)
                 }
 
-                if (metaName === 'music:duration' && !ogMusic.duration) {
+                if (metaName === 'music:duration') {
                     const duration = parsePositiveInteger(content)
                     if (duration) { ogMusic.duration = duration }
                 }
-                if (metaName === 'music:release_date' && !ogMusic.releaseDate) {
+                if (metaName === 'music:release_date') {
                     ogMusic.releaseDate = content
                 }
                 if (metaName === 'music:album') {
@@ -218,16 +221,16 @@ export function parse(html, url) {
                     if (track) { currentMusicSong.track = track }
                 }
 
-                if (metaName === 'music:creator' && !ogMusic.creator) {
+                if (metaName === 'music:creator') {
                     const creatorUrl = resolveURL(content, url)
                     if (creatorUrl) { ogMusic.creator = creatorUrl }
                 }
 
-                if (metaName === 'video:duration' && !ogVideo.duration) {
+                if (metaName === 'video:duration') {
                     const duration = parsePositiveInteger(content)
                     if (duration) { ogVideo.duration = duration }
                 }
-                if (metaName === 'video:release_date' && !ogVideo.releaseDate) {
+                if (metaName === 'video:release_date') {
                     ogVideo.releaseDate = content
                 }
                 if (metaName === 'video:actor') {
@@ -238,7 +241,7 @@ export function parse(html, url) {
                         ogVideo.actors.push(currentVideoActor)
                     }
                 }
-                if (metaName === 'video:actor:role' && currentVideoActor && !currentVideoActor.role) {
+                if (metaName === 'video:actor:role' && currentVideoActor) {
                     currentVideoActor.role = content
                 }
 
@@ -263,20 +266,20 @@ export function parse(html, url) {
                     ogVideo.tags.push(content)
                 }
 
-                if (metaName === 'video:series' && !ogVideo.series) {
+                if (metaName === 'video:series') {
                     const seriesUrl = resolveURL(content, url)
                     if (seriesUrl) {
                         ogVideo.series = seriesUrl
                     }
                 }
 
-                if (metaName === 'article:published_time' && !ogArticle.publishedTime) {
+                if (metaName === 'article:published_time') {
                     ogArticle.publishedTime = content
                 }
-                if (metaName === 'article:modified_time' && !ogArticle.modifiedTime) {
+                if (metaName === 'article:modified_time') {
                     ogArticle.modifiedTime = content
                 }
-                if (metaName === 'article:expiration_time' && !ogArticle.expirationTime) {
+                if (metaName === 'article:expiration_time') {
                     ogArticle.expirationTime = content
                 }
                 if (metaName === 'article:author') {
@@ -287,7 +290,7 @@ export function parse(html, url) {
                     }
                 }
 
-                if (metaName === 'article:section' && !ogArticle.section) {
+                if (metaName === 'article:section') {
                     ogArticle.section = content
                 }
                 if (metaName === 'article:tag') {
@@ -302,10 +305,10 @@ export function parse(html, url) {
                         ogBook.authors.push(authorUrl)
                     }
                 }
-                if (metaName === 'book:isbn' && !ogBook.isbn) {
+                if (metaName === 'book:isbn') {
                     ogBook.isbn = content
                 }
-                if (metaName === 'book:release_date' && !ogBook.releaseDate) {
+                if (metaName === 'book:release_date') {
                     ogBook.releaseDate = content
                 }
                 if (metaName === 'book:tag') {
@@ -313,39 +316,39 @@ export function parse(html, url) {
                     ogBook.tags.push(content)
                 }
 
-                if (metaName === "profile:first_name" && !ogProfile.firstName) {
+                if (metaName === "profile:first_name") {
                     ogProfile.firstName = content
                 }
-                if (metaName === "profile:last_name" && !ogProfile.lastName) {
+                if (metaName === "profile:last_name") {
                     ogProfile.lastName = content
                 }
-                if (metaName === "profile:username" && !ogProfile.username) {
+                if (metaName === "profile:username") {
                     ogProfile.username = content
                 }
-                if (metaName === "profile:gender" && !ogProfile.gender) {
+                if (metaName === "profile:gender") {
                     ogProfile.gender = content
                 }
 
-                if (metaName === "payment:description" && !ogPayment.description) {
+                if (metaName === "payment:description") {
                     ogPayment.description = content
                 }
-                if (metaName === "payment:currency" && !ogPayment.currency) {
+                if (metaName === "payment:currency") {
                     ogPayment.currency = content
                 }
-                if (metaName === "payment:expires_at" && !ogPayment.expiresAt) {
+                if (metaName === "payment:expires_at") {
                     ogPayment.expiresAt = content
                 }
-                if (metaName === "payment:id" && !ogPayment.id) {
+                if (metaName === "payment:id") {
                     ogPayment.id = content
                 }
-                if (metaName === "payment:status" && !ogPayment.status) {
+                if (metaName === "payment:status") {
                     ogPayment.status = content
                 }
-                if (metaName === 'payment:success_url' && !ogPayment.successUrl) {
+                if (metaName === 'payment:success_url') {
                     const successUrl = resolveURL(content, url)
                     if (successUrl) { ogPayment.successUrl = successUrl }
                 }
-                if (metaName === 'payment:amount' && !ogPayment.amount) {
+                if (metaName === 'payment:amount') {
                     ogPayment.amount = content
                 }
 

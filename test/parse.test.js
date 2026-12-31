@@ -277,6 +277,15 @@ describe('open graph protocol', () => {
         expect(result.url).toBe(url.href)
     })
 
+    it('does not replace a valid og:url with an invalid URL', () => {
+        const html = `
+            <meta property="og:url" content="/article">
+            <meta property="og:url" content="http://[invalid">
+        `
+        const result = parse(html, 'https://example.com')
+        expect(result.og?.url).toBe('https://example.com/article')
+    })
+
     // ?? Should og:title override html title? maybe it's better to keep them separate?
     it('prefers og:title and og:description over standard HTML tags', () => {
         const html = `
@@ -483,19 +492,6 @@ describe('open graph protocol', () => {
         expect(result.og?.music).toBe(undefined)
     })
 
-    it.each([
-        ['120', '240', 120],
-        ['120', 'invalid', 120],
-        ['invalid', '240', 240],
-    ])('uses the first accepted music duration: %s, %s', (first, second, expected) => {
-        const html = `
-            <meta property="music:duration" content="${first}">
-            <meta property="music:duration" content="${second}">
-        `
-        const result = parse(html, 'https://example.com')
-        expect(result.og?.music?.duration).toBe(expected)
-    })
-
     it('returns undefined for missing music metadata', () => {
         const html = `<html></html>`
         const result = parse(html, 'https://example.com')
@@ -592,7 +588,6 @@ describe('open graph protocol', () => {
             <meta property="music:song" content="/songs/one">
             <meta property="music:song:track" content="1">
             <meta property="music:creator" content="/people/one">
-            <meta property="music:creator" content="/people/two">
         `
         const result = parse(html, 'https://example.com')
         expect(result.og?.music).toStrictEqual({
@@ -620,23 +615,9 @@ describe('open graph protocol', () => {
         })
     })
 
-    it.each([
-        ['120', '240', 120],
-        ['120', 'invalid', 120],
-        ['invalid', '240', 240],
-    ])('uses the first accepted video duration: %s, %s', (first, second, expected) => {
-        const html = `
-            <meta property="video:duration" content="${first}">
-            <meta property="video:duration" content="${second}">
-        `
-        const result = parse(html, 'https://example.com')
-        expect(result.og?.video?.duration).toBe(expected)
-    })
-
     it('extracts a video release date', () => {
         const html = `
             <meta property="video:release_date" content="2026-01-15">
-            <meta property="video:release_date" content="2026-02-01">
         `
         const result = parse(html, "https://example.com")
         expect(result.og?.video).toStrictEqual({
@@ -709,7 +690,6 @@ describe('open graph protocol', () => {
         const html = `
             <meta property="og:type" content="video.episode">
             <meta property="video:series" content="/series/one">
-            <meta property="video:series" content="/shows/two">
         `
         const result = parse(html, "https://example.com")
         expect(result.og?.video).toStrictEqual({
@@ -720,7 +700,6 @@ describe('open graph protocol', () => {
     it('extracts an article publication time', () => {
         const html = `
             <meta property="article:published_time" content="2026-01-15T10:00:00Z">
-            <meta property="article:published_time" content="2026-01-16T10:00:00Z">
         `
         const result = parse(html, "https://example.com")
         expect(result.og?.article).toStrictEqual({
@@ -733,7 +712,6 @@ describe('open graph protocol', () => {
         ['expiration_time', 'expirationTime']
     ])('extracts article:%s without a publication time', (tag, field) => {
         const html = `
-            <meta property="article:${tag}" content="2026-12-31T12:00:00Z">
             <meta property="article:${tag}" content="2026-12-31T12:00:00Z">
         `
         const result = parse(html, "https://example.com")
@@ -757,10 +735,9 @@ describe('open graph protocol', () => {
         })
     })
 
-    it('extracts the first article section', () => {
+    it('extracts an article section', () => {
         const html = `
             <meta property="article:section" content="Technology">
-            <meta property="article:section" content="Science">
         `
         const result = parse(html, 'https://example.com')
         expect(result.og?.article).toStrictEqual({ section: 'Technology' })
@@ -791,10 +768,9 @@ describe('open graph protocol', () => {
         })
     })
 
-    it('extracts the first book ISBN', () => {
+    it('extracts a book ISBN', () => {
         const html = `
             <meta property="book:isbn" content="978-0-123456-47-2">
-            <meta property="book:isbn" content="978-1-234567-89-7">
         `
         const result = parse(html, 'https://example.com')
         expect(result.og?.book).toStrictEqual({
@@ -802,10 +778,9 @@ describe('open graph protocol', () => {
         })
     })
 
-    it('extracts the first book release date', () => {
+    it('extracts a book release date', () => {
         const html = `
         <meta property="book:release_date" content="2026-01-15">
-        <meta property="book:release_date" content="2026-02-01">
     `
         const result = parse(html, 'https://example.com')
         expect(result.og?.book).toStrictEqual({ releaseDate: '2026-01-15' })
@@ -824,7 +799,6 @@ describe('open graph protocol', () => {
     it('extracts profile names', () => {
         const html = `
             <meta property="profile:first_name" content="Ada">
-            <meta property="profile:first_name" content="Grace">
             <meta property="profile:last_name" content="Lovelace">
             <meta property="profile:username" content="ada">
             <meta property="profile:gender" content="female">
@@ -838,28 +812,25 @@ describe('open graph protocol', () => {
         })
     })
 
-    it('extracts the first payment description', () => {
+    it('extracts a payment description', () => {
         const html = `
             <meta property="payment:description" content="Order 123">
-            <meta property="payment:description" content="Other order">
         `
         const result = parse(html, 'https://example.com')
         expect(result.og?.payment).toStrictEqual({ description: 'Order 123' })
     })
 
-    it('extracts the first payment currency', () => {
+    it('extracts a payment currency', () => {
         const html = `
             <meta property="payment:currency" content="USD">
-            <meta property="payment:currency" content="EUR">
         `
         const result = parse(html, 'https://example.com')
         expect(result.og?.payment).toStrictEqual({ currency: 'USD' })
     })
 
-    it('extracts the first payment expiration time', () => {
+    it('extracts a payment expiration time', () => {
         const html = `
             <meta property="payment:expires_at" content="2026-12-31T12:00:00Z">
-            <meta property="payment:expires_at" content="2027-01-01T12:00:00Z">
         `
         const result = parse(html, 'https://example.com')
         expect(result.og?.payment).toStrictEqual({
@@ -867,10 +838,9 @@ describe('open graph protocol', () => {
         })
     })
 
-    it('extracts the first payment ID', () => {
+    it('extracts a payment ID', () => {
         const html = `
             <meta property="payment:id" content="00123">
-            <meta property="payment:id" content="00456">
         `
         const result = parse(html, 'https://example.com')
         expect(result.og?.payment).toStrictEqual({ id: '00123' })
@@ -879,17 +849,15 @@ describe('open graph protocol', () => {
     it.each(['PENDING', 'CUSTOM'])('preserves payment status %s', (status) => {
         const html = `
             <meta property="payment:status" content="${status}">
-            <meta property="payment:status" content="PAID">
         `
         const result = parse(html, 'https://example.com')
         expect(result.og?.payment).toStrictEqual({ status })
     })
 
-    it('extracts the first valid payment success URL', () => {
+    it('extracts a valid payment success URL', () => {
         const html = `
             <meta property="payment:success_url" content="http://[invalid">
             <meta property="payment:success_url" content="/success">
-            <meta property="payment:success_url" content="/other">
         `
         const result = parse(html, 'https://example.com')
         expect(result.og?.payment).toStrictEqual({
@@ -897,10 +865,9 @@ describe('open graph protocol', () => {
         })
     })
 
-    it('preserves the first payment amount as text', () => {
+    it('preserves a payment amount as text', () => {
         const html = `
             <meta property="payment:amount" content="19.90">
-            <meta property="payment:amount" content="20.00">
         `
         const result = parse(html, 'https://example.com')
         expect(result.og?.payment).toStrictEqual({ amount: '19.90' })

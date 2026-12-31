@@ -98,8 +98,36 @@ export class OpenGraphParser {
 
         if (metaName === 'og:type') { this.#openGraph.type = content }
 
-        // IMAGE
-        // -----
+
+        this.#processImage(metaName, content)
+
+        this.#processAudio(metaName, content)
+
+        this.#processVideo(metaName, content)
+
+        this.#processMusic(metaName, content)
+
+        this.#processArticle(metaName, content)
+
+        this.#processBook(metaName, content)
+
+        this.#processProfile(metaName, content)
+
+        this.#processPayment(metaName, content)
+
+        this.#processLocale(metaName, content)
+
+    }
+
+    // IMAGE
+    // -----
+
+    /**
+     * Process image metadata
+     * @param {string | undefined} metaName The name of the metadata field
+     * @param {string} content The metadata field contents
+     */
+    #processImage(metaName, content) {
 
         if (metaName === 'og:image' || metaName === 'og:image:url') {
             const url = resolveURL(content, this.#url)
@@ -130,9 +158,17 @@ export class OpenGraphParser {
             this.#currentImage.alt = content
         }
 
-        // AUDIO
-        // -----
+    }
 
+    // AUDIO
+    // -----
+
+    /**
+     * Process audio metadata
+     * @param {string | undefined} metaName The metadata field name
+     * @param {string} content The metadata value
+     */
+    #processAudio(metaName, content) {
         if (metaName === 'og:audio' || metaName === 'og:audio:url') {
             this.#audio.url = resolveURL(content, this.#url)
         }
@@ -144,10 +180,17 @@ export class OpenGraphParser {
         if (metaName === 'og:audio:type') {
             this.#audio.type = content
         }
+    }
 
-        // VIDEO
-        // -----
+    // VIDEO
+    // -----
 
+    /**
+     * Process video metadata
+     * @param {string | undefined} metaName The metadata field name
+     * @param {string} content The metadata value
+     */
+    #processVideo(metaName, content) {
         if (metaName === 'og:video' || metaName === 'og:video:url') {
             this.#video.url = resolveURL(content, this.#url)
         }
@@ -215,10 +258,17 @@ export class OpenGraphParser {
             const seriesUrl = resolveURL(content, this.#url)
             if (seriesUrl) { this.#video.series = seriesUrl }
         }
+    }
 
-        // MUSIC
-        // -----
+    // MUSIC
+    // -----
 
+    /**
+     * Process music meta tags
+     * @param {string | undefined} metaName The meta tag name
+     * @param {string} content The meta tag content
+     */
+    #processMusic(metaName, content) {
         if (metaName === 'music:duration') {
             const duration = parsePositiveInteger(content)
             if (duration) { this.#music.duration = duration }
@@ -278,10 +328,17 @@ export class OpenGraphParser {
             const creatorUrl = resolveURL(content, this.#url)
             if (creatorUrl) { this.#music.creator = creatorUrl }
         }
+    }
 
-        // ARTICLE
-        // -------
+    // ARTICLE
+    // -------
 
+    /**
+     * Process article meta tags
+     * @param {string | undefined} metaName The meta tag name
+     * @param {string} content The meta tag content
+     */
+    #processArticle(metaName, content) {
         if (metaName === 'article:published_time') {
             this.#article.publishedTime = content
         }
@@ -310,10 +367,17 @@ export class OpenGraphParser {
             this.#article.tags ??= []
             this.#article.tags.push(content)
         }
+    }
 
-        // BOOK
-        // ----
+    // BOOK
+    // ----
 
+    /**
+     * Process book meta tags
+     * @param {string | undefined} metaName The meta tag name
+     * @param {string} content The meta tag content
+     */
+    #processBook(metaName, content) {
         if (metaName === 'book:author') {
             const authorUrl = resolveURL(content, this.#url)
             if (authorUrl) {
@@ -334,10 +398,17 @@ export class OpenGraphParser {
             this.#book.tags ??= []
             this.#book.tags.push(content)
         }
+    }
 
-        // PROFILE
-        // -------
+    // PROFILE
+    // -------
 
+    /**
+     * Process profile meta tags
+     * @param {string | undefined} metaName The meta tag name
+     * @param {string} content The meta tag content
+     */
+    #processProfile(metaName, content) {
         if (metaName === 'profile:first_name') {
             this.#profile.firstName = content
         }
@@ -353,10 +424,17 @@ export class OpenGraphParser {
         if (metaName === 'profile:gender') {
             this.#profile.gender = content
         }
+    }
 
-        // PAYMENT
-        // -------
+    // PAYMENT
+    // -------
 
+    /**
+     * Process payment meta tags
+     * @param {string | undefined} metaName 
+     * @param {string} content 
+     */
+    #processPayment(metaName, content) {
         if (metaName === 'payment:description') {
             this.#payment.description = content
         }
@@ -385,10 +463,17 @@ export class OpenGraphParser {
         if (metaName === 'payment:amount') {
             this.#payment.amount = content
         }
+    }
 
-        // DETERMINER and LOCALE
-        // ---------------------
+    // LOCALE
+    // ------
 
+    /**
+     * Process locale meta tags
+     * @param {string | undefined} metaName The meta tag name
+     * @param {string} content The meta tag content
+     */
+    #processLocale(metaName, content) {
         if (metaName === 'og:determiner') {
             this.#openGraph.determiner = /** @type {OpenGraphData["determiner"]} */ (content)
         }
@@ -400,8 +485,10 @@ export class OpenGraphParser {
         if (metaName === 'og:locale:alternate') {
             this.#localeAlternate.push(content)
         }
-
     }
+
+    // RESULT
+    // ------
 
     /** Get the parsed Open Graph data */
     result() {
